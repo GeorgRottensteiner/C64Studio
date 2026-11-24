@@ -47,7 +47,12 @@ namespace RetroDevStudio.Documents
       debugToolStripMenuItem.Visible = false;
 #endif
 
-      _originalFont = listFiles.Font;
+      _originalFont = listFiles2.Font;
+
+      listFiles2.Columns.Add( "Files", 307 );
+      listFiles2.Columns.Add( "Size", 96 );
+      listFiles2.Columns.Add( "Type", 60 );
+      listFiles2.Columns.Add( "Add. Info", 140 );
 
       SetFontFromMachine( MachineType.C64 );
 
@@ -65,8 +70,6 @@ namespace RetroDevStudio.Documents
 
     private void SetFontFromMachine( MachineType machine )
     {
-      listFiles.ItemFonts.Clear();
-      listFiles.ItemFonts.Add( Core.Imaging.FontFromMachine( machine, 12 ) );
       statusFileManager.Font = Core.Imaging.FontFromMachine( machine, 8 );
       labelMediaTitle.Font = statusFileManager.Font;
     }
@@ -129,7 +132,7 @@ namespace RetroDevStudio.Documents
         EnableFileWatcher();
       }
       TabText = GR.Path.GetFileName( m_Filename );
-      Text    = GR.Path.GetFileName( m_Filename );
+      Text = GR.Path.GetFileName( m_Filename );
 
       RefreshFileView();
       UpdateStatusInfo();
@@ -197,18 +200,18 @@ namespace RetroDevStudio.Documents
     public void RefreshFileView()
     {
       int offset = 0;
-      if ( listFiles.TopItem != null )
+      if ( listFiles2.TopItem != null )
       {
-        offset = listFiles.TopItem.Index;
+        offset = listFiles2.TopItem.Index;
       }
       var origSelections = new List<int>();
-      foreach ( int entry in listFiles.SelectedIndices )
+      foreach ( int entry in listFiles2.SelectedIndices )
       {
         origSelections.Add( entry );
       }
 
-      listFiles.BeginUpdate();
-      listFiles.Items.Clear();
+      listFiles2.BeginUpdate();
+      listFiles2.Items.Clear();
 
       List<Types.FileInfo> files = null;
 
@@ -254,8 +257,9 @@ namespace RetroDevStudio.Documents
           }*/
           string filename = Util.FilenameToUnicode( m_Media.FilenameType, displayFilename );
 
-          ListViewItem item = new ListViewItem( filename );
-          item.SubItems.Add( file.Size.ToString() );
+          var item2 = new DecentForms.ListControlItem( filename );
+          item2.SubItems.Add( file.Size.ToString() );
+
           string     fileType = "";
 
           if ( !file.NotClosed )
@@ -263,7 +267,7 @@ namespace RetroDevStudio.Documents
             fileType = GR.EnumHelper.GetDescription( file.Type );
           }
 
-          
+
           if ( file.NotClosed )
           {
             fileType += "*";
@@ -272,31 +276,33 @@ namespace RetroDevStudio.Documents
           {
             fileType += "<";
           }
-          item.SubItems.Add( fileType );
-          item.SubItems.Add( file.Info );
-          item.Tag = file;
 
-          listFiles.Items.Add( item );
+          item2.SubItems.Add( fileType );
+          item2.SubItems.Add( file.Info );
+          item2.Tag = file;
+
+          listFiles2.Items.Add( item2 );
         }
 
         foreach ( int entry in origSelections )
         {
-          if ( entry < listFiles.Items.Count )
+          if ( entry < listFiles2.Items.Count )
           {
-            listFiles.SelectedIndices.Add( entry );
+            listFiles2.SelectedIndices.Add( entry );
           }
         }
       }
-      listFiles.EndUpdate();
-      if ( offset < listFiles.Items.Count )
+      listFiles2.EndUpdate();
+
+      if ( offset < listFiles2.Items.Count )
       {
-        listFiles.TopItem = listFiles.Items[offset];
+        listFiles2.TopItem = listFiles2.Items[offset];
       }
 
       if ( m_Media != null )
       {
-        btnUp.Enabled     = m_Media.CurrentFolder != m_Media.RootFolder;
-        labelFolder.Text  = m_Media.CurrentFolder;
+        btnUp.Enabled = m_Media.CurrentFolder != m_Media.RootFolder;
+        labelFolder.Text = m_Media.CurrentFolder;
       }
       else
       {
@@ -328,12 +334,12 @@ namespace RetroDevStudio.Documents
 
     private void DeleteSelectedItems()
     {
-      if ( listFiles.SelectedItems.Count > 0 )
+      if ( listFiles2.SelectedItems.Count > 0 )
       {
         if ( Core.Notification.UserDecision( DlgDeactivatableMessage.MessageButtons.YES_NO_ALL, "Delete Files?", "Do you really want to delete the selected files?", "FileManagerDeleteSelectedFilesConfirmation" ) == DlgDeactivatableMessage.UserChoice.YES )
         {
           bool deletedFile = false;
-          foreach ( ListViewItem item in listFiles.SelectedItems )
+          foreach ( var item in listFiles2.SelectedItems )
           {
             RetroDevStudio.Types.FileInfo fileToDelete = (RetroDevStudio.Types.FileInfo)item.Tag;
 
@@ -347,7 +353,7 @@ namespace RetroDevStudio.Documents
           }
           if ( deletedFile )
           {
-            listFiles.SelectedIndices.Clear();
+            listFiles2.SelectedIndices.Clear();
             RefreshFileView();
             SetModified();
             UpdateStatusInfo();
@@ -360,7 +366,7 @@ namespace RetroDevStudio.Documents
 
     private void ExportSelectedItems()
     {
-      foreach ( ListViewItem item in listFiles.SelectedItems )
+      foreach ( var item in listFiles2.SelectedItems )
       {
         RetroDevStudio.Types.FileInfo fileToExport = (RetroDevStudio.Types.FileInfo)item.Tag;
         RetroDevStudio.Types.FileInfo fileInfo = null;
@@ -398,7 +404,7 @@ namespace RetroDevStudio.Documents
 
 
 
-    private void listFiles_PreviewKeyDown( object sender, PreviewKeyDownEventArgs e )
+    private void listFiles2_PreviewKeyDown( object sender, PreviewKeyDownEventArgs e )
     {
       if ( e.KeyCode == Keys.Delete )
       {
@@ -412,9 +418,9 @@ namespace RetroDevStudio.Documents
 
 
 
-    private void listFiles_ItemDrag( object sender, ItemDragEventArgs e )
+    private void listFiles2_ItemDrag( object sender, ItemDragEventArgs e )
     {
-      if ( listFiles.SelectedItems.Count == 0 )
+      if ( listFiles2.SelectedItems.Count == 0 )
       {
         return;
       }
@@ -423,22 +429,17 @@ namespace RetroDevStudio.Documents
       dragData.Files = new List<RetroDevStudio.Types.FileInfo>();
       dragData.Media = m_Media;
 
-      foreach ( ListViewItem item in listFiles.SelectedItems )
+      foreach ( var item in listFiles2.SelectedItems )
       {
         dragData.Files.Add( (RetroDevStudio.Types.FileInfo)item.Tag );
       }
-      listFiles.DoDragDrop( dragData, DragDropEffects.Copy );
+      listFiles2.DoDragDrop( dragData, DragDropEffects.Copy );
     }
 
 
 
-    private void listFiles_DragEnter( object sender, DragEventArgs e )
+    private void listFiles2_DragEnter( object sender, DragEventArgs e )
     {
-      /*
-      foreach ( string format in e.Data.GetFormats() )
-      {
-        Debug.Log( "Format: " + format );
-      }*/
       if ( e.Data.GetDataPresent( DataFormats.FileDrop ) )
       {
         e.Effect = DragDropEffects.Copy;
@@ -462,7 +463,7 @@ namespace RetroDevStudio.Documents
 
 
 
-    private void listFiles_DragDrop( object sender, DragEventArgs e )
+    private void listFiles2_DragDrop( object sender, DragEventArgs e )
     {
       DragData dragData = null;
 
@@ -544,7 +545,7 @@ namespace RetroDevStudio.Documents
     {
       GR.Memory.ByteBuffer fileData = GR.IO.File.ReadAllBytes( file );
       if ( ( fileData != null )
-      &&   ( fileData.Length >= 0 ) )
+      && ( fileData.Length >= 0 ) )
       {
         GR.Memory.ByteBuffer fileName = new GR.Memory.ByteBuffer( 16 );
         string shortName = GR.Path.GetFileNameWithoutExtension( file ).ToUpper();
@@ -580,13 +581,6 @@ namespace RetroDevStudio.Documents
 
 
 
-    private void listFiles_ItemSelectionChanged( object sender, ListViewItemSelectionChangedEventArgs e )
-    {
-      UpdateStatusInfo();
-    }
-
-
-
     private void UpdateStatusInfo()
     {
       if ( m_Media == null )
@@ -602,37 +596,37 @@ namespace RetroDevStudio.Documents
         validateMediumToolStripMenuItem.Enabled = true;
       }
 
-      if ( listFiles.SelectedItems.Count == 0 )
+      if ( listFiles2.SelectedItems.Count == 0 )
       {
         if ( ( m_Media is Formats.D64 )
-        ||   ( m_Media is Formats.D71 )
-        ||   ( m_Media is Formats.D81 )
-        ||   ( m_Media is Formats.CPCDSK ) )
+        || ( m_Media is Formats.D71 )
+        || ( m_Media is Formats.D81 )
+        || ( m_Media is Formats.CPCDSK ) )
         {
           statusFileManager.Text = m_Media.FreeSlots.ToString() + "/" + m_Media.Slots.ToString() + " blocks free"
-              + "  " + listFiles.Items.Count + " files";
+              + "  " + listFiles2.Items.Count + " files";
           return;
         }
         if ( m_Media != null )
         {
           statusFileManager.Text = m_Media.FreeSlots.ToString() + "/" + m_Media.Slots.ToString() + " files free"
-            + "  " + listFiles.Items.Count + " files";
+            + "  " + listFiles2.Items.Count + " files";
           return;
         }
         statusFileManager.Text = "No media opened";
         return;
       }
-      RetroDevStudio.Types.FileInfo file = (RetroDevStudio.Types.FileInfo)listFiles.SelectedItems[0].Tag;
+      RetroDevStudio.Types.FileInfo file = (RetroDevStudio.Types.FileInfo)listFiles2.SelectedItems[0].Tag;
 
       statusFileManager.Text = Util.FilenameToUnicode( m_Media.FilenameType, file.Filename ) + " " + file.Blocks.ToString() + " blocks";
     }
 
 
 
-    private void listFiles_MouseClick( object sender, MouseEventArgs e )
+    private void listFiles2_MouseClick( DecentForms.ControlBase Sender, DecentForms.ControlEvent e )
     {
-      if ( ( e.Button != MouseButtons.Right )
-      ||   ( listFiles.SelectedItems.Count == 0 ) )
+      if ( ( e.MouseButtons != 2 )
+      || ( listFiles2.SelectedItems.Count == 0 ) )
       {
         return;
       }
@@ -648,29 +642,29 @@ namespace RetroDevStudio.Documents
       bool  isIFF = true;
       var potentialBASICMachineTypes = new Set<MachineType>();
 
-      foreach ( ListViewItem listItem in listFiles.SelectedItems )
+      foreach ( var listItem in listFiles2.SelectedItems )
       {
         RetroDevStudio.Types.FileInfo fileInfo = (RetroDevStudio.Types.FileInfo)listItem.Tag;
         if ( fileInfo.NativeType == FileTypeNative.SPECTRUM_P )
         {
           exportToBasicPossible = true;
-          isKoalaPic            = false;
-          isIFF                 = false;
+          isKoalaPic = false;
+          isIFF = false;
         }
         else if ( fileInfo.NativeType != FileTypeNative.COMMODORE_PRG )
         {
           exportToBasicPossible = false;
-          isKoalaPic            = false;
-          isIFF                 = false;
+          isKoalaPic = false;
+          isIFF = false;
         }
         if ( ( fileInfo.Size != 10003 )
-        ||   ( fileInfo.Data.UInt16At( 0 ) != 0x6000 )
-        ||   ( fileInfo.Filename.ByteAt( 0 ) != 0x81 ) )
+        || ( fileInfo.Data.UInt16At( 0 ) != 0x6000 )
+        || ( fileInfo.Filename.ByteAt( 0 ) != 0x81 ) )
         {
           isKoalaPic = false;
         }
         if ( ( fileInfo.Size < 4 )
-        ||   ( fileInfo.Data.UInt32At( 0 ) != 0x4D524F46 ) )    // FORM
+        || ( fileInfo.Data.UInt32At( 0 ) != 0x4D524F46 ) )    // FORM
         {
           isIFF = false;
         }
@@ -761,7 +755,7 @@ namespace RetroDevStudio.Documents
       item.Click += new EventHandler( itemDelete_Click );
       contextMenu.Items.Add( item );
 
-      contextMenu.Show( listFiles.PointToScreen( e.Location ) );
+      contextMenu.Show( Control.MousePosition );
     }
 
 
@@ -775,7 +769,7 @@ namespace RetroDevStudio.Documents
 
     void OpenSelectedItemsAsKoalaPicture()
     {
-      foreach ( ListViewItem item in listFiles.SelectedItems )
+      foreach ( var item in listFiles2.SelectedItems )
       {
         RetroDevStudio.Types.FileInfo fileToExport = (RetroDevStudio.Types.FileInfo)item.Tag;
 
@@ -805,7 +799,7 @@ namespace RetroDevStudio.Documents
 
     void OpenSelectedItemsAsIFFPicture()
     {
-      foreach ( ListViewItem item in listFiles.SelectedItems )
+      foreach ( var item in listFiles2.SelectedItems )
       {
         RetroDevStudio.Types.FileInfo fileToExport = (RetroDevStudio.Types.FileInfo)item.Tag;
 
@@ -837,7 +831,7 @@ namespace RetroDevStudio.Documents
     private void ChangeFileType( FileTypeNative NewFileType )
     {
       bool changedType = false;
-      foreach ( ListViewItem item in listFiles.SelectedItems )
+      foreach ( var item in listFiles2.SelectedItems )
       {
         RetroDevStudio.Types.FileInfo fileToChange = (RetroDevStudio.Types.FileInfo)item.Tag;
         if ( fileToChange.NativeType != NewFileType )
@@ -890,7 +884,7 @@ namespace RetroDevStudio.Documents
 
     void OpenSelectedItemsInHexEditor()
     {
-      foreach ( ListViewItem item in listFiles.SelectedItems )
+      foreach ( var item in listFiles2.SelectedItems )
       {
         RetroDevStudio.Types.FileInfo fileToExport = (RetroDevStudio.Types.FileInfo)item.Tag;
 
@@ -912,7 +906,7 @@ namespace RetroDevStudio.Documents
 
     void OpenSelectedItemsAsBASIC( Dialect Dialect )
     {
-      foreach ( ListViewItem item in listFiles.SelectedItems )
+      foreach ( var item in listFiles2.SelectedItems )
       {
         RetroDevStudio.Types.FileInfo  fileToExport = (RetroDevStudio.Types.FileInfo)item.Tag;
 
@@ -993,9 +987,9 @@ namespace RetroDevStudio.Documents
     void RenameFile()
     {
       bool renamedFile = false;
-      foreach ( ListViewItem item in listFiles.SelectedItems )
+      foreach ( var item in listFiles2.SelectedItems )
       {
-        RetroDevStudio.Types.FileInfo fileToRename = (RetroDevStudio.Types.FileInfo)item.Tag;
+        var fileToRename = (RetroDevStudio.Types.FileInfo)item.Tag;
 
         var formRename = new FormRenameFile( Core, m_Media.FilenameType, fileToRename.Filename );
 
@@ -1067,14 +1061,14 @@ namespace RetroDevStudio.Documents
       if ( m_Media is Formats.D64 )
       {
         Formats.D64 disk = m_Media as Formats.D64;
-        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles.SelectedItems[0].Tag;
+        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles2.SelectedItems[0].Tag;
 
-        int oldIndex = listFiles.SelectedIndices[0];
+        int oldIndex = listFiles2.SelectedIndices[0];
         if ( disk.MoveFileUp( fileToMove ) )
         {
           RefreshFileView();
-          listFiles.SelectedIndices.Clear();
-          listFiles.SelectedIndices.Add( oldIndex - 1 );
+          listFiles2.SelectedIndices.Clear();
+          listFiles2.SelectedIndices.Add( oldIndex - 1 );
           SetModified();
           UpdateStatusInfo();
         }
@@ -1082,14 +1076,14 @@ namespace RetroDevStudio.Documents
       else if ( m_Media is Formats.D81 )
       {
         Formats.D81 disk = m_Media as Formats.D81;
-        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles.SelectedItems[0].Tag;
+        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles2.SelectedItems[0].Tag;
 
-        int oldIndex = listFiles.SelectedIndices[0];
+        int oldIndex = listFiles2.SelectedIndices[0];
         if ( disk.MoveFileUp( fileToMove ) )
         {
           RefreshFileView();
-          listFiles.SelectedIndices.Clear();
-          listFiles.SelectedIndices.Add( oldIndex - 1 );
+          listFiles2.SelectedIndices.Clear();
+          listFiles2.SelectedIndices.Add( oldIndex - 1 );
           SetModified();
           UpdateStatusInfo();
         }
@@ -1103,14 +1097,14 @@ namespace RetroDevStudio.Documents
       if ( m_Media is Formats.D64 )
       {
         Formats.D64 disk = m_Media as Formats.D64;
-        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles.SelectedItems[0].Tag;
+        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles2.SelectedItems[0].Tag;
 
-        int oldIndex = listFiles.SelectedIndices[0];
+        int oldIndex = listFiles2.SelectedIndices[0];
         if ( disk.MoveFileDown( fileToMove ) )
         {
           RefreshFileView();
-          listFiles.SelectedIndices.Clear();
-          listFiles.SelectedIndices.Add( oldIndex + 1 );
+          listFiles2.SelectedIndices.Clear();
+          listFiles2.SelectedIndices.Add( oldIndex + 1 );
           SetModified();
           UpdateStatusInfo();
         }
@@ -1118,14 +1112,14 @@ namespace RetroDevStudio.Documents
       else if ( m_Media is Formats.D71 )
       {
         Formats.D71 disk = m_Media as Formats.D71;
-        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles.SelectedItems[0].Tag;
+        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles2.SelectedItems[0].Tag;
 
-        int oldIndex = listFiles.SelectedIndices[0];
+        int oldIndex = listFiles2.SelectedIndices[0];
         if ( disk.MoveFileDown( fileToMove ) )
         {
           RefreshFileView();
-          listFiles.SelectedIndices.Clear();
-          listFiles.SelectedIndices.Add( oldIndex + 1 );
+          listFiles2.SelectedIndices.Clear();
+          listFiles2.SelectedIndices.Add( oldIndex + 1 );
           SetModified();
           UpdateStatusInfo();
         }
@@ -1133,70 +1127,19 @@ namespace RetroDevStudio.Documents
       else if ( m_Media is Formats.D81 )
       {
         Formats.D81 disk = m_Media as Formats.D81;
-        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles.SelectedItems[0].Tag;
+        RetroDevStudio.Types.FileInfo fileToMove = (RetroDevStudio.Types.FileInfo)listFiles2.SelectedItems[0].Tag;
 
-        int oldIndex = listFiles.SelectedIndices[0];
+        int oldIndex = listFiles2.SelectedIndices[0];
         if ( disk.MoveFileDown( fileToMove ) )
         {
           RefreshFileView();
-          listFiles.SelectedIndices.Clear();
-          listFiles.SelectedIndices.Add( oldIndex + 1 );
+          listFiles2.SelectedIndices.Clear();
+          listFiles2.SelectedIndices.Add( oldIndex + 1 );
           SetModified();
           UpdateStatusInfo();
         }
       }
     }
-
-
-
-    private void listFiles_SelectedIndexChanged( object sender, EventArgs e )
-    {
-      if ( listFiles.SelectedIndices.Count == 0 )
-      {
-        toolStripBtnOpenHex.Enabled = false;
-        toolStripBtnOpenBASIC.Enabled = false;
-        toolStripBtnExportToFile.Enabled = false;
-      }
-      else
-      {
-        toolStripBtnOpenHex.Enabled = true;
-        toolStripBtnExportToFile.Enabled = true;
-
-        bool  exportToBasicPossible = true;
-        foreach ( ListViewItem listItem in listFiles.SelectedItems )
-        {
-          RetroDevStudio.Types.FileInfo fileInfo = (RetroDevStudio.Types.FileInfo)listItem.Tag;
-          if ( fileInfo.NativeType != FileTypeNative.COMMODORE_PRG )
-          {
-            exportToBasicPossible = false;
-            break;
-          }
-        }
-        toolStripBtnOpenBASIC.DropDownItems.Clear();
-        toolStripBtnOpenBASIC.Enabled = exportToBasicPossible;
-        if ( exportToBasicPossible )
-        {
-          foreach ( var dialect in Core.Compiling.BASICDialects )
-          {
-            var subItem = new System.Windows.Forms.ToolStripMenuItem( "Open with " + dialect.Key );
-            subItem.Tag = dialect.Value;
-            subItem.Click += new EventHandler( itemOpenAsBASIC_Click );
-            toolStripBtnOpenBASIC.DropDownItems.Add( subItem );
-          }
-        }
-      }
-
-      if ( ( listFiles.Items.Count <= 1 )
-      ||   ( listFiles.SelectedIndices.Count == 0 ) )
-      {
-        toolStripBtnMoveFileDown.Enabled = false;
-        toolStripBtnMoveFileUp.Enabled = false;
-        return;
-      }
-      toolStripBtnMoveFileUp.Enabled = ( listFiles.SelectedIndices[0] > 0 );
-      toolStripBtnMoveFileDown.Enabled = ( listFiles.SelectedIndices[0] + 1 < listFiles.Items.Count );
-    }
-
 
 
 
@@ -1374,7 +1317,7 @@ namespace RetroDevStudio.Documents
     private void labelMediaTitle_Click( object sender, EventArgs e )
     {
       if ( ( m_Media != null )
-      &&   ( m_Media.SupportsRenamingTitle ) )
+      && ( m_Media.SupportsRenamingTitle ) )
       {
         var disk = (CommodoreDisk)m_Media;
 
@@ -1385,7 +1328,7 @@ namespace RetroDevStudio.Documents
           return;
         }
         disk.DiskName = renameDisk.DiskName;
-        disk.DiskID   = renameDisk.DiskID;
+        disk.DiskID = renameDisk.DiskID;
         RefreshFileView();
         SetModified();
       }
@@ -1455,14 +1398,14 @@ namespace RetroDevStudio.Documents
 
 
 
-    private void listFiles_MouseDoubleClick( object sender, MouseEventArgs e )
+    private void listFiles2_MouseDoubleClick( object sender, MouseEventArgs e )
     {
       if ( ( e.Button != MouseButtons.Left )
-      ||   ( listFiles.SelectedItems.Count == 0 ) )
+      || ( listFiles2.SelectedItems.Count == 0 ) )
       {
         return;
       }
-      var fileInfo = (RetroDevStudio.Types.FileInfo)listFiles.SelectedItems[0].Tag;
+      var fileInfo = (RetroDevStudio.Types.FileInfo)listFiles2.SelectedItems[0].Tag;
       if ( fileInfo.Type == FileType.DIRECTORY )
       {
         if ( m_Media.ChangeDirectory( fileInfo.Filename ) )
@@ -1506,6 +1449,70 @@ namespace RetroDevStudio.Documents
       {
         ( (CommodoreDisk)m_Media ).DumpBAM();
       }
+    }
+
+
+
+    private bool listFiles2_DrawSubItem( DecentForms.ControlBase Sender, DecentForms.ControlRenderer renderer, DecentForms.ListControlItem item, int subItemIndex, GR.Math.Rectangle rcItem )
+    {
+      if ( subItemIndex != 0 )
+      {
+        return false;
+      }
+      renderer.DrawText( Core.Imaging.FontFromMachine( MachineType.C64, 12 ), item.SubItems[subItemIndex].Text, rcItem.Left, rcItem.Top, rcItem.Width, rcItem.Height, DecentForms.TextAlignment.CENTERED_V | DecentForms.TextAlignment.LEFT );
+      return true;
+    }
+
+
+
+    private void listFiles_SelectedIndexChanged( DecentForms.ControlBase Sender )
+    {
+      if ( listFiles2.SelectedIndices.Count == 0 )
+      {
+        toolStripBtnOpenHex.Enabled = false;
+        toolStripBtnOpenBASIC.Enabled = false;
+        toolStripBtnExportToFile.Enabled = false;
+      }
+      else
+      {
+        toolStripBtnOpenHex.Enabled = true;
+        toolStripBtnExportToFile.Enabled = true;
+
+        bool  exportToBasicPossible = true;
+        foreach ( var listItem in listFiles2.SelectedItems )
+        {
+          RetroDevStudio.Types.FileInfo fileInfo = (RetroDevStudio.Types.FileInfo)listItem.Tag;
+          if ( fileInfo.NativeType != FileTypeNative.COMMODORE_PRG )
+          {
+            exportToBasicPossible = false;
+            break;
+          }
+        }
+        toolStripBtnOpenBASIC.DropDownItems.Clear();
+        toolStripBtnOpenBASIC.Enabled = exportToBasicPossible;
+        if ( exportToBasicPossible )
+        {
+          foreach ( var dialect in Core.Compiling.BASICDialects )
+          {
+            var subItem = new System.Windows.Forms.ToolStripMenuItem( "Open with " + dialect.Key );
+            subItem.Tag = dialect.Value;
+            subItem.Click += new EventHandler( itemOpenAsBASIC_Click );
+            toolStripBtnOpenBASIC.DropDownItems.Add( subItem );
+          }
+        }
+      }
+
+      if ( ( listFiles2.Items.Count <= 1 )
+      || ( listFiles2.SelectedIndices.Count == 0 ) )
+      {
+        toolStripBtnMoveFileDown.Enabled = false;
+        toolStripBtnMoveFileUp.Enabled = false;
+        return;
+      }
+      toolStripBtnMoveFileUp.Enabled = ( listFiles2.SelectedIndices[0] > 0 );
+      toolStripBtnMoveFileDown.Enabled = ( listFiles2.SelectedIndices[0] + 1 < listFiles2.Items.Count );
+
+      UpdateStatusInfo();
     }
 
 

@@ -23,6 +23,9 @@ namespace DecentForms
     private int           _MouseOverItem = -1;
     private int           _MouseOverColumn = -1;
     private int           _SelectedIndex = -1;
+    private Point         _MouseDownPos;
+    private ListControlItem _MouseDownItem = null;
+    private bool          _MouseButtonReleased = true;
     private bool          _draggingColumn = false;
     private int           _selectedColumn = -1;
     private bool          _pushedColumn = false;    
@@ -49,6 +52,7 @@ namespace DecentForms
     public event EventHandler       CheckChanged;
     public event EventHandler       Scrolled;
     public event EventHandler       ColumnClicked;
+    public event ItemDragEventHandler ItemDrag;
     public new event DecentForms.EventHandlerWithEvent MouseClick;
     public event ListControlDrawItemImageHandler    DrawItemImage;
     public event ListControlDrawSubItemHandler      DrawSubItem;
@@ -150,8 +154,18 @@ namespace DecentForms
 
 
 
+    [DesignerSerializationVisibility( DesignerSerializationVisibility.Visible )]
+    public bool AllowSort { get; set; } = true;
+
+
+
     public void Sort( int columnIndex = -1, SortOrder order = SortOrder.ASCENDING )
     {
+      if ( !AllowSort )
+      {
+        return;
+      }
+
       if ( columnIndex == -1 )
       {
         columnIndex = _sortColumn;
@@ -172,7 +186,8 @@ namespace DecentForms
     internal void SortItems()
     {
       if ( ( _sortColumn < 0 )
-      ||   ( _sortColumn >= Columns.Count ) )
+      ||   ( _sortColumn >= Columns.Count )
+      ||   ( !AllowSort ) )
       {
         return;
       }
@@ -602,6 +617,36 @@ namespace DecentForms
 
 
 
+    [DesignerSerializationVisibility( DesignerSerializationVisibility.Hidden )]
+    public ListControlItem TopItem
+    {
+      get
+      {
+        int itemIndex = FirstVisibleItemIndex;
+        if ( ( itemIndex == -1 )
+        ||   ( itemIndex >= Items.Count ) )
+        {
+          return null;
+        }
+        return Items[itemIndex];
+      }
+      set
+      {
+        if ( value == null )
+        {
+          throw new NullReferenceException( "TopItem must be a valid item" );
+        }
+        int index = Items.IndexOf( value );
+        if ( index == -1 )
+        {
+          throw new ArgumentException( "TopItem must be a valid item of this list" );
+        }
+        FirstVisibleItemIndex = value.Index;
+      }
+    }
+
+
+
     private void AdjustScrollBars()
     {
       bool    needVerticalScrollbar   = VerticalScrollbarRequired();
@@ -962,6 +1007,17 @@ namespace DecentForms
           }
           break;
         case ControlEvent.EventType.MOUSE_UPDATE:
+          if ( ( Event.MouseButtons & 1 ) == 0 )
+          {
+            _MouseButtonReleased = true;
+          }
+          else if ( ( _MouseDownItem != null )
+          &&        ( Items.IndexOf( _MouseDownItem ) != -1 )
+          &&        ( ( Math.Abs( _MouseDownPos.X - Event.MouseX ) >= 5 )
+          ||          ( Math.Abs( _MouseDownPos.Y - Event.MouseY ) >= 5 ) ) )
+          {
+            OnItemDrag( Event.MouseButtons, _MouseDownItem );
+          }
           if ( !_pushedColumn )
           {
             if ( _draggingColumn )
@@ -1073,6 +1129,8 @@ namespace DecentForms
         case ControlEvent.EventType.MOUSE_DOWN:
           {
             Focus();
+            _MouseDownPos = new Point( Event.MouseX, Event.MouseY );
+            _MouseDownItem = null;
             if ( HitTest( new Point( Event.MouseX, Event.MouseY ), out var hitTestResult, out var item, out var subItem ) )
             {
               if ( ( Event.MouseButtons & 1 ) == 1 )
@@ -1097,9 +1155,12 @@ namespace DecentForms
                 }
                 else if ( hitTestResult == HitTestResult.HEADER_COLUMN )
                 {
-                  _selectedColumn = subItem;
-                  _pushedColumn = true;
-                  Invalidate();
+                  if ( AllowSort )
+                  {
+                    _selectedColumn = subItem;
+                    _pushedColumn = true;
+                    Invalidate();
+                  }
                   return;
                 } 
                 if ( hitTestResult == HitTestResult.ITEM )
@@ -1159,10 +1220,15 @@ namespace DecentForms
                       Items[MouseOverItem].Selected = !Items[MouseOverItem].Selected;
                     }
                   }
+                  if ( ( item != -1 )
+                  &&   ( !Items[item].GroupHeader ) )
+                  {
+                    _MouseDownItem = Items[item];
+                  }
                   Capture = true;
                 }
               }
-              
+
               if ( ( Event.MouseButtons & 2 ) == 2 )
               {
                 if ( ( item != -1 )
@@ -1178,6 +1244,8 @@ namespace DecentForms
         case ControlEvent.EventType.MOUSE_UP:
           {
             Capture = false;
+            _MouseButtonReleased = true;
+            _MouseDownItem = null;
             if ( HitTest( new Point( Event.MouseX, Event.MouseY ), out var hitTestResult, out var item, out var subItem ) )
             {
               MouseClick?.Invoke( this, Event );
@@ -1320,6 +1388,32 @@ namespace DecentForms
           break;
       }
       base.OnControlEvent( Event );
+    }
+
+
+
+    private void OnItemDrag( uint mouseButtons, ListControlItem item )
+    {
+      if ( !_MouseButtonReleased )
+      {
+        return;
+      }
+      _MouseButtonReleased = false;
+
+      MouseButtons buttons = MouseButtons.None;
+      if ( ( mouseButtons & 1 ) != 0 )
+      {
+        buttons |= MouseButtons.Left;
+      }
+      if ( ( mouseButtons & 2 ) != 0 )
+      {
+        buttons |= MouseButtons.Right;
+      }
+      if ( ( mouseButtons & 4 ) != 0 )
+      {
+        buttons |= MouseButtons.Middle;
+      }
+      ItemDrag?.Invoke( this, new ItemDragEventArgs( buttons, item ) );
     }
 
 
