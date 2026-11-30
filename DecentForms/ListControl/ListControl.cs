@@ -61,12 +61,13 @@ namespace DecentForms
 
     public enum HitTestResult
     {
-      NOWHERE            = 0,
-      ITEM               = 1,
-      ITEM_CHECK         = 2,
-      HEADER_COLUMN      = 3,
-      HEADER_SIZE_LEFT   = 4,      // on size bar to the left of column
-      HEADER_SIZE_RIGHT  = 5       // on size bar to the right of column
+      NOWHERE             = 0,
+      ITEM                = 1,
+      ITEM_CHECK          = 2,
+      HEADER_COLUMN       = 3,
+      HEADER_SIZE_LEFT    = 4,      // on size bar to the left of column
+      HEADER_SIZE_RIGHT   = 5,      // on size bar to the right of column
+      GROUP_ITEM          = 6
     };
 
 
@@ -244,7 +245,7 @@ namespace DecentForms
 
 
 
-    bool HitTest( Point position, out HitTestResult hitResult, out int item, out int subItem )
+    public bool HitTest( Point position, out HitTestResult hitResult, out int item, out int subItem )
     {
       item      = -1;
       subItem   = -1;
@@ -307,6 +308,13 @@ namespace DecentForms
       {
         item = -1;
       }
+      if ( ( item != -1 )
+      &&   ( Items[item].GroupHeader ) )
+      {
+        hitResult = HitTestResult.GROUP_ITEM;
+        return true;
+      }
+
 
       x = 0;
       for ( int i = 0; i < _Columns.Count; ++i )

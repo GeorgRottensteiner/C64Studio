@@ -1,4 +1,4 @@
-﻿namespace RetroDevStudio.Documents
+namespace RetroDevStudio.Documents
 {
   partial class FileManager
   {
@@ -69,7 +69,7 @@
       labelMediaTitle = new System.Windows.Forms.ToolStripLabel();
       labelFolder = new System.Windows.Forms.Label();
       btnUp = new DecentForms.Button();
-      listFiles2 = new DecentForms.ListControl();
+      listFiles = new DecentForms.ListControl();
       ( (System.ComponentModel.ISupportInitialize)m_FileWatcher ).BeginInit();
       menuFileManager.SuspendLayout();
       statusMedia.SuspendLayout();
@@ -405,41 +405,41 @@
       btnUp.Text = "Up";
       btnUp.Click +=  btnUp_Click ;
       // 
-      // listFiles2
+      // listFiles
       // 
-      listFiles2.AllowDrop = true;
-      listFiles2.AllowSort = false;
-      listFiles2.Anchor =    System.Windows.Forms.AnchorStyles.Top  |  System.Windows.Forms.AnchorStyles.Bottom   |  System.Windows.Forms.AnchorStyles.Left   |  System.Windows.Forms.AnchorStyles.Right ;
-      listFiles2.BorderStyle = DecentForms.BorderStyle.SUNKEN;
-      listFiles2.CheckBoxes = false;
-      listFiles2.DisplayAntiAliased = true;
-      listFiles2.HasHeader = true;
-      listFiles2.HeaderHeight = 24;
-      listFiles2.ImageList = null;
-      listFiles2.ItemHeight = 15;
-      listFiles2.Location = new System.Drawing.Point( 0, 76 );
-      listFiles2.MultiSelected = false;
-      listFiles2.Name = "listFiles2";
-      listFiles2.ScrollAlwaysVisible = false;
-      listFiles2.SelectionMode = DecentForms.SelectionMode.ONE;
-      listFiles2.Size = new System.Drawing.Size( 677, 334 );
-      listFiles2.SortColumn = -1;
-      listFiles2.SortOrder = DecentForms.SortOrder.NONE;
-      listFiles2.TabIndex = 8;
-      listFiles2.SelectedIndexChanged +=  listFiles_SelectedIndexChanged ;
-      listFiles2.ItemDrag +=  listFiles2_ItemDrag ;
-      listFiles2.MouseClick +=  listFiles2_MouseClick ;
-      listFiles2.DrawSubItem +=  listFiles2_DrawSubItem ;
-      listFiles2.DragDrop +=  listFiles2_DragDrop ;
-      listFiles2.DragEnter +=  listFiles2_DragEnter ;
-      listFiles2.MouseDoubleClick +=  listFiles2_MouseDoubleClick ;
-      listFiles2.PreviewKeyDown +=  listFiles2_PreviewKeyDown ;
+      listFiles.AllowDrop = true;
+      listFiles.AllowSort = false;
+      listFiles.Anchor =    System.Windows.Forms.AnchorStyles.Top  |  System.Windows.Forms.AnchorStyles.Bottom   |  System.Windows.Forms.AnchorStyles.Left   |  System.Windows.Forms.AnchorStyles.Right ;
+      listFiles.BorderStyle = DecentForms.BorderStyle.SUNKEN;
+      listFiles.CheckBoxes = false;
+      listFiles.DisplayAntiAliased = true;
+      listFiles.HasHeader = true;
+      listFiles.HeaderHeight = 24;
+      listFiles.ImageList = null;
+      listFiles.ItemHeight = 15;
+      listFiles.Location = new System.Drawing.Point( 0, 76 );
+      listFiles.MultiSelected = false;
+      listFiles.Name = "listFiles";
+      listFiles.ScrollAlwaysVisible = false;
+      listFiles.SelectionMode = DecentForms.SelectionMode.ONE;
+      listFiles.Size = new System.Drawing.Size( 677, 334 );
+      listFiles.SortColumn = -1;
+      listFiles.SortOrder = DecentForms.SortOrder.NONE;
+      listFiles.TabIndex = 8;
+      listFiles.SelectedIndexChanged +=  listFiles_SelectedIndexChanged ;
+      listFiles.ItemDrag +=  listFiles_ItemDrag ;
+      listFiles.MouseClick +=  listFiles_MouseClick ;
+      listFiles.DrawSubItem +=  listFiles_DrawSubItem ;
+      listFiles.DragDrop +=  listFiles_DragDrop ;
+      listFiles.DragEnter +=  listFiles_DragEnter ;
+      listFiles.MouseDoubleClick +=  listFiles_MouseDoubleClick ;
+      listFiles.PreviewKeyDown +=  listFiles_PreviewKeyDown ;
       // 
       // FileManager
       // 
       AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
       ClientSize = new System.Drawing.Size( 677, 435 );
-      Controls.Add( listFiles2 );
+      Controls.Add( listFiles );
       Controls.Add( btnUp );
       Controls.Add( labelFolder );
       Controls.Add( toolStrip1 );
@@ -503,6 +503,6 @@
     private DecentForms.Button btnUp;
     private System.Windows.Forms.ToolStripMenuItem debugToolStripMenuItem;
     private System.Windows.Forms.ToolStripMenuItem dumpBAMToolStripMenuItem;
-    private DecentForms.ListControl listFiles2;
+    private DecentForms.ListControl listFiles;
   }
 }

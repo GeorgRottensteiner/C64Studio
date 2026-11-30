@@ -4438,7 +4438,6 @@ namespace RetroDevStudio
         Types.Breakpoint tempBP = new RetroDevStudio.Types.Breakpoint();
         tempBP.Address = DebugAddress;
         tempBP.Temporary = true;
-        Debug.Log( "Try to add Breakpoint at $" + DebugAddress.ToString( "X4" ) );
         StudioCore.Debugging.Debugger.AddBreakpoint( tempBP );
         StudioCore.Debugging.Debugger.Run();
       }

@@ -373,6 +373,15 @@ namespace RetroDevStudio.Dialogs
     {
       if ( e.MouseButtons == 2 )
       {
+        if ( !listCommitFiles.HitTest( new Point( e.MouseX, e.MouseY ), out var hitResult, out var item, out var subItem ) )
+        {
+          return;
+        }
+        if ( hitResult != DecentForms.ListControl.HitTestResult.ITEM )
+        {
+          return;
+        }
+
         bool    canAdd = true;
         bool    canRemove = true;
         bool    canIgnore = true;

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using static Tiny64.Opcode;
@@ -107,7 +107,9 @@ namespace Tiny64
                                                      new ValidValue( "+" ) };
       var openingParenthesis = new List<ValidValue>() { new ValidValue( "(" ) };
       var closingParenthesis = new List<ValidValue>() { new ValidValue( ")" ) };
-      var iy = new List<ValidValue>() { new ValidValue( "iy" ) };
+      var iy= new List<ValidValue>() { new ValidValue( "iy" ) };
+      var iyl= new List<ValidValue>() { new ValidValue( "iyl" ) };
+      var iyh= new List<ValidValue>() { new ValidValue( "iyh" ) };
       var cc = new List<ValidValue>() { new ValidValue( "nz", 0 ),
                                         new ValidValue( "z", 1 ),
                                         new ValidValue( "nc", 2 ),
@@ -327,7 +329,30 @@ namespace Tiny64
           new OpcodeExpression( OpcodePartialExpression.TOKEN_LIST, iy ),
           new OpcodeExpression( OpcodePartialExpression.EXPRESSION_16BIT ) } );
 
-      
+      // illegal opcode
+      sys.AddOpcode( "ld", 0xfd6f, 2, AddressingType.IMMEDIATE_8BIT, 9 )              // LD IYL,a
+        .ParserExpressions.AddRange( new List<OpcodeExpression>() {
+          new OpcodeExpression( OpcodePartialExpression.TOKEN_LIST, iyl ),
+          new OpcodeExpression( OpcodePartialExpression.TOKEN_LIST, a ) } );
+
+      // illegal opcode
+      sys.AddOpcode( "ld", 0xfd2e00, 2, AddressingType.IMMEDIATE_8BIT, 9 )              // LD IYL,nn
+        .ParserExpressions.AddRange( new List<OpcodeExpression>() {
+          new OpcodeExpression( OpcodePartialExpression.TOKEN_LIST, iyl ),
+          new OpcodeExpression( OpcodePartialExpression.EXPRESSION_8BIT ) } );
+
+      // illegal opcode
+      sys.AddOpcode( "ld", 0xfd67, 2, AddressingType.IMMEDIATE_8BIT, 9 )              // LD IYH,a
+        .ParserExpressions.AddRange( new List<OpcodeExpression>() {
+          new OpcodeExpression( OpcodePartialExpression.TOKEN_LIST, iyh ),
+          new OpcodeExpression( OpcodePartialExpression.TOKEN_LIST, a ) } );
+
+      // illegal opcode
+      sys.AddOpcode( "ld", 0xfd2600, 2, AddressingType.IMMEDIATE_8BIT, 9 )              // LD IYH,nn
+        .ParserExpressions.AddRange( new List<OpcodeExpression>() {
+          new OpcodeExpression( OpcodePartialExpression.TOKEN_LIST, iyh ),
+          new OpcodeExpression( OpcodePartialExpression.EXPRESSION_8BIT ) } );
+
       sys.AddOpcode( "ld", 0x220000, 2, AddressingType.INDIRECT, 16 )       // LD (nn),HL
         .ParserExpressions.AddRange( new List<OpcodeExpression>() {
           new OpcodeExpression( OpcodePartialExpression.ENCAPSULATED_EXPRESSION_16BIT, openingParenthesis, closingParenthesis, 0 ),
