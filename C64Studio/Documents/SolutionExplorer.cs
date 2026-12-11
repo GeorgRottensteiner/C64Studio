@@ -1650,7 +1650,8 @@ namespace RetroDevStudio.Documents
     {
       if ( e.KeyCode == System.Windows.Forms.Keys.F3 )
       {
-        treeProject.DumpNodes();
+        var dump = treeProject.DumpNodes();
+        Core.AddToOutputLine( "Tree dump:\r\n" + dump );
         e.Handled = true;
         e.SuppressKeyPress = true;
       }

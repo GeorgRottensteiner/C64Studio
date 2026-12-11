@@ -255,6 +255,7 @@ namespace RetroDevStudio
       mainDebugAdvanceToLineToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
       mainDebugAdvanceFrame = new System.Windows.Forms.ToolStripButton();
       timerAutoSave = new System.Windows.Forms.Timer( components );
+      dumpLabelExplorerInfosToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
       mainMenu.SuspendLayout();
       mainTools.SuspendLayout();
       mainStatus.SuspendLayout();
@@ -300,103 +301,103 @@ namespace RetroDevStudio
       // fileNewSolutionToolStripMenuItem
       // 
       fileNewSolutionToolStripMenuItem.Name = "fileNewSolutionToolStripMenuItem";
-      fileNewSolutionToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewSolutionToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewSolutionToolStripMenuItem.Text = "&Solution";
       fileNewSolutionToolStripMenuItem.Click +=  fileNewSolutionToolStripMenuItem_Click ;
       // 
       // fileNewProjectToolStripMenuItem
       // 
       fileNewProjectToolStripMenuItem.Name = "fileNewProjectToolStripMenuItem";
-      fileNewProjectToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewProjectToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewProjectToolStripMenuItem.Text = "&Project";
       fileNewProjectToolStripMenuItem.Click +=  fileNewProjectToolStripMenuItem_Click ;
       // 
       // toolStripSeparator2
       // 
       toolStripSeparator2.Name = "toolStripSeparator2";
-      toolStripSeparator2.Size = new System.Drawing.Size( 177, 6 );
+      toolStripSeparator2.Size = new System.Drawing.Size( 160, 6 );
       // 
       // fileNewASMFileToolStripMenuItem
       // 
       fileNewASMFileToolStripMenuItem.Name = "fileNewASMFileToolStripMenuItem";
-      fileNewASMFileToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewASMFileToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewASMFileToolStripMenuItem.Text = "ASM File";
       fileNewASMFileToolStripMenuItem.Click +=  fileNewASMFileToolStripMenuItem_Click ;
       // 
       // fileNewBasicFileToolStripMenuItem
       // 
       fileNewBasicFileToolStripMenuItem.Name = "fileNewBasicFileToolStripMenuItem";
-      fileNewBasicFileToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewBasicFileToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewBasicFileToolStripMenuItem.Text = "BASIC File";
       fileNewBasicFileToolStripMenuItem.Click +=  fileNewBasicFileToolStripMenuItem_Click ;
       // 
       // fileNewSpriteFileToolStripMenuItem
       // 
       fileNewSpriteFileToolStripMenuItem.Name = "fileNewSpriteFileToolStripMenuItem";
-      fileNewSpriteFileToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewSpriteFileToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewSpriteFileToolStripMenuItem.Text = "Sprite Set";
       fileNewSpriteFileToolStripMenuItem.Click +=  fileNewSpriteFileToolStripMenuItem_Click ;
       // 
       // fileNewCharacterFileToolStripMenuItem
       // 
       fileNewCharacterFileToolStripMenuItem.Name = "fileNewCharacterFileToolStripMenuItem";
-      fileNewCharacterFileToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewCharacterFileToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewCharacterFileToolStripMenuItem.Text = "Character Set";
       fileNewCharacterFileToolStripMenuItem.Click +=  fileNewCharacterFileToolStripMenuItem_Click ;
       // 
       // fileNewCharacterScreenEditorToolStripMenuItem
       // 
       fileNewCharacterScreenEditorToolStripMenuItem.Name = "fileNewCharacterScreenEditorToolStripMenuItem";
-      fileNewCharacterScreenEditorToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewCharacterScreenEditorToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewCharacterScreenEditorToolStripMenuItem.Text = "Character Screen";
       fileNewCharacterScreenEditorToolStripMenuItem.Click +=  fileNewCharacterScreenEditorToolStripMenuItem_Click ;
       // 
       // fileNewGraphicScreenEditorToolStripMenuItem
       // 
       fileNewGraphicScreenEditorToolStripMenuItem.Name = "fileNewGraphicScreenEditorToolStripMenuItem";
-      fileNewGraphicScreenEditorToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewGraphicScreenEditorToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewGraphicScreenEditorToolStripMenuItem.Text = "Graphic Screen";
       fileNewGraphicScreenEditorToolStripMenuItem.Click +=  fileNewScreenEditorToolStripMenuItem_Click ;
       // 
       // fileNewMapEditorToolStripMenuItem
       // 
       fileNewMapEditorToolStripMenuItem.Name = "fileNewMapEditorToolStripMenuItem";
-      fileNewMapEditorToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewMapEditorToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewMapEditorToolStripMenuItem.Text = "Map";
       fileNewMapEditorToolStripMenuItem.Click +=  fileNewMapEditorToolStripMenuItem_Click ;
       // 
       // valueTableToolStripMenuItem
       // 
       valueTableToolStripMenuItem.Name = "valueTableToolStripMenuItem";
-      valueTableToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      valueTableToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       valueTableToolStripMenuItem.Text = "Value Table";
       valueTableToolStripMenuItem.Click +=  valueTableToolStripMenuItem_Click ;
       // 
       // pathProjectToolStripMenuItem
       // 
       pathProjectToolStripMenuItem.Name = "pathProjectToolStripMenuItem";
-      pathProjectToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      pathProjectToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       pathProjectToolStripMenuItem.Text = "Path Editor";
       pathProjectToolStripMenuItem.Click +=  fileNewPathProjectToolStripMenuItem_Click ;
       // 
       // fileNewBinaryEditorToolStripMenuItem
       // 
       fileNewBinaryEditorToolStripMenuItem.Name = "fileNewBinaryEditorToolStripMenuItem";
-      fileNewBinaryEditorToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      fileNewBinaryEditorToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       fileNewBinaryEditorToolStripMenuItem.Text = "Binary Editor";
       fileNewBinaryEditorToolStripMenuItem.Click +=  fileNewBinaryEditorToolStripMenuItem_Click ;
       // 
       // memoryViewToolStripMenuItem
       // 
       memoryViewToolStripMenuItem.Name = "memoryViewToolStripMenuItem";
-      memoryViewToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      memoryViewToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       memoryViewToolStripMenuItem.Text = "Memory View";
       memoryViewToolStripMenuItem.Click +=  memoryViewToolStripMenuItem_Click ;
       // 
       // mediaToolStripMenuItem
       // 
       mediaToolStripMenuItem.Name = "mediaToolStripMenuItem";
-      mediaToolStripMenuItem.Size = new System.Drawing.Size( 180, 22 );
+      mediaToolStripMenuItem.Size = new System.Drawing.Size( 163, 22 );
       mediaToolStripMenuItem.Text = "Media";
       // 
       // openToolStripMenuItem
@@ -1021,7 +1022,7 @@ namespace RetroDevStudio
       // 
       // debugToolStripMenuItem
       // 
-      debugToolStripMenuItem.DropDownItems.AddRange( new System.Windows.Forms.ToolStripItem[] { debugConnectToolStripMenuItem, debugDisconnectToolStripMenuItem, debugTestToolStripMenuItem, refreshRegistersToolStripMenuItem, debugBreakpointsToolStripMenuItem, dumpLabelsToolStripMenuItem, dumpHierarchyToolStripMenuItem, dumpDockStateToolStripMenuItem, dumpSourceInfoToolStripMenuItem, runTestsToolStripMenuItem, disassembleToolStripMenuItem, throwExceptionToolStripMenuItem, systemShutdownToolStripMenuItem, dumpBreakpointsToolStripMenuItem, soundPlayerToolStripMenuItem, compareASMFileInfosToolStripMenuItem } );
+      debugToolStripMenuItem.DropDownItems.AddRange( new System.Windows.Forms.ToolStripItem[] { debugConnectToolStripMenuItem, debugDisconnectToolStripMenuItem, debugTestToolStripMenuItem, refreshRegistersToolStripMenuItem, debugBreakpointsToolStripMenuItem, dumpLabelsToolStripMenuItem, dumpHierarchyToolStripMenuItem, dumpDockStateToolStripMenuItem, dumpSourceInfoToolStripMenuItem, runTestsToolStripMenuItem, disassembleToolStripMenuItem, throwExceptionToolStripMenuItem, systemShutdownToolStripMenuItem, dumpBreakpointsToolStripMenuItem, soundPlayerToolStripMenuItem, compareASMFileInfosToolStripMenuItem, dumpLabelExplorerInfosToolStripMenuItem } );
       debugToolStripMenuItem.Name = "debugToolStripMenuItem";
       debugToolStripMenuItem.Size = new System.Drawing.Size( 54, 20 );
       debugToolStripMenuItem.Text = "&Debug";
@@ -1029,111 +1030,111 @@ namespace RetroDevStudio
       // debugConnectToolStripMenuItem
       // 
       debugConnectToolStripMenuItem.Name = "debugConnectToolStripMenuItem";
-      debugConnectToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      debugConnectToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       debugConnectToolStripMenuItem.Text = "Connect";
       debugConnectToolStripMenuItem.Click +=  debugConnectToolStripMenuItem_Click ;
       // 
       // debugDisconnectToolStripMenuItem
       // 
       debugDisconnectToolStripMenuItem.Name = "debugDisconnectToolStripMenuItem";
-      debugDisconnectToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      debugDisconnectToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       debugDisconnectToolStripMenuItem.Text = "Disconnect";
       debugDisconnectToolStripMenuItem.Click +=  debugDisconnectToolStripMenuItem_Click ;
       // 
       // debugTestToolStripMenuItem
       // 
       debugTestToolStripMenuItem.Name = "debugTestToolStripMenuItem";
-      debugTestToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      debugTestToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       debugTestToolStripMenuItem.Text = "Test";
       debugTestToolStripMenuItem.Click +=  debugTestToolStripMenuItem_Click ;
       // 
       // refreshRegistersToolStripMenuItem
       // 
       refreshRegistersToolStripMenuItem.Name = "refreshRegistersToolStripMenuItem";
-      refreshRegistersToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      refreshRegistersToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       refreshRegistersToolStripMenuItem.Text = "Refresh Registers";
       refreshRegistersToolStripMenuItem.Click +=  refreshRegistersToolStripMenuItem_Click ;
       // 
       // debugBreakpointsToolStripMenuItem
       // 
       debugBreakpointsToolStripMenuItem.Name = "debugBreakpointsToolStripMenuItem";
-      debugBreakpointsToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      debugBreakpointsToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       debugBreakpointsToolStripMenuItem.Text = "Breakpoints";
       debugBreakpointsToolStripMenuItem.Click +=  listBreakpointsToolStripMenuItem_Click ;
       // 
       // dumpLabelsToolStripMenuItem
       // 
       dumpLabelsToolStripMenuItem.Name = "dumpLabelsToolStripMenuItem";
-      dumpLabelsToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      dumpLabelsToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       dumpLabelsToolStripMenuItem.Text = "Dump Labels";
       dumpLabelsToolStripMenuItem.Click +=  dumpLabelsToolStripMenuItem_Click ;
       // 
       // dumpHierarchyToolStripMenuItem
       // 
       dumpHierarchyToolStripMenuItem.Name = "dumpHierarchyToolStripMenuItem";
-      dumpHierarchyToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      dumpHierarchyToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       dumpHierarchyToolStripMenuItem.Text = "Dump Hierarchy";
       dumpHierarchyToolStripMenuItem.Click +=  dumpHierarchyToolStripMenuItem_Click ;
       // 
       // dumpDockStateToolStripMenuItem
       // 
       dumpDockStateToolStripMenuItem.Name = "dumpDockStateToolStripMenuItem";
-      dumpDockStateToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      dumpDockStateToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       dumpDockStateToolStripMenuItem.Text = "Dump Dock State";
       dumpDockStateToolStripMenuItem.Click +=  dumpDockStateToolStripMenuItem_Click ;
       // 
       // dumpSourceInfoToolStripMenuItem
       // 
       dumpSourceInfoToolStripMenuItem.Name = "dumpSourceInfoToolStripMenuItem";
-      dumpSourceInfoToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      dumpSourceInfoToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       dumpSourceInfoToolStripMenuItem.Text = "Dump Source Info";
       dumpSourceInfoToolStripMenuItem.Click +=  dumpSourceInfoToolStripMenuItem_Click ;
       // 
       // runTestsToolStripMenuItem
       // 
       runTestsToolStripMenuItem.Name = "runTestsToolStripMenuItem";
-      runTestsToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      runTestsToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       runTestsToolStripMenuItem.Text = "Run Tests";
       runTestsToolStripMenuItem.Click +=  runTestsToolStripMenuItem_Click ;
       // 
       // disassembleToolStripMenuItem
       // 
       disassembleToolStripMenuItem.Name = "disassembleToolStripMenuItem";
-      disassembleToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      disassembleToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       disassembleToolStripMenuItem.Text = "Disassemble";
       // 
       // throwExceptionToolStripMenuItem
       // 
       throwExceptionToolStripMenuItem.Name = "throwExceptionToolStripMenuItem";
-      throwExceptionToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      throwExceptionToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       throwExceptionToolStripMenuItem.Text = "Throw Exception";
       throwExceptionToolStripMenuItem.Click +=  throwExceptionToolStripMenuItem_Click ;
       // 
       // systemShutdownToolStripMenuItem
       // 
       systemShutdownToolStripMenuItem.Name = "systemShutdownToolStripMenuItem";
-      systemShutdownToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      systemShutdownToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       systemShutdownToolStripMenuItem.Text = "System Shutdown";
       systemShutdownToolStripMenuItem.Click +=  systemShutdownToolStripMenuItem_Click ;
       // 
       // dumpBreakpointsToolStripMenuItem
       // 
       dumpBreakpointsToolStripMenuItem.Name = "dumpBreakpointsToolStripMenuItem";
-      dumpBreakpointsToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      dumpBreakpointsToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       dumpBreakpointsToolStripMenuItem.Text = "Dump Breakpoints";
       dumpBreakpointsToolStripMenuItem.Click +=  dumpBreakpointsToolStripMenuItem_Click ;
       // 
       // soundPlayerToolStripMenuItem
       // 
       soundPlayerToolStripMenuItem.Name = "soundPlayerToolStripMenuItem";
-      soundPlayerToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      soundPlayerToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       soundPlayerToolStripMenuItem.Text = "Sound Player";
       soundPlayerToolStripMenuItem.Click +=  soundPlayerToolStripMenuItem_Click ;
       // 
       // compareASMFileInfosToolStripMenuItem
       // 
       compareASMFileInfosToolStripMenuItem.Name = "compareASMFileInfosToolStripMenuItem";
-      compareASMFileInfosToolStripMenuItem.Size = new System.Drawing.Size( 201, 22 );
+      compareASMFileInfosToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
       compareASMFileInfosToolStripMenuItem.Text = "Compare ASM File Infos";
       compareASMFileInfosToolStripMenuItem.Click +=  compareASMFileInfosToolStripMenuItem_Click ;
       // 
@@ -1938,6 +1939,12 @@ namespace RetroDevStudio
       timerAutoSave.Interval = 300000;
       timerAutoSave.Tick +=  timerAutoSave_Tick ;
       // 
+      // dumpLabelExplorerInfosToolStripMenuItem
+      // 
+      dumpLabelExplorerInfosToolStripMenuItem.Name = "dumpLabelExplorerInfosToolStripMenuItem";
+      dumpLabelExplorerInfosToolStripMenuItem.Size = new System.Drawing.Size( 209, 22 );
+      dumpLabelExplorerInfosToolStripMenuItem.Text = "Dump LabelExplorer Infos";
+      // 
       // MainForm
       // 
       AllowDrop = true;
@@ -2208,6 +2215,7 @@ namespace RetroDevStudio
     private System.Windows.Forms.ToolStripMenuItem mainDebugGoRunForOneSecondToolStripMenuItem;
     private System.Windows.Forms.ToolStripMenuItem pathEditorToolStripMenuItem;
     private System.Windows.Forms.ToolStripMenuItem pathProjectToolStripMenuItem;
+    private System.Windows.Forms.ToolStripMenuItem dumpLabelExplorerInfosToolStripMenuItem;
   }
 }
 

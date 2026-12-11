@@ -30,6 +30,16 @@
   <ItemGroup>
     <ProjectReference Include="..\Common\Common.csproj" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net4.8'">
+    <PackageReference Include="Microsoft.Bcl.Cryptography">
+      <Version>10.0.16</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
+    <PackageReference Include="Microsoft.Bcl.Cryptography">
+      <Version>10.0.16</Version>
+    </PackageReference>
+  </ItemGroup>
   <PropertyGroup>
     <PlatformTargets>AnyCPU;ARM64</PlatformTargets>
     <RunAnalyzersDuringBuild>False</RunAnalyzersDuringBuild>

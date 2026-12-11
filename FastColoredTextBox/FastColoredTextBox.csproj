@@ -78,4 +78,14 @@
     <Reference Include="System.Design" Condition="'$(TargetFramework)' == 'net3.5'" />
     <Reference Include="System.Design" Condition="'$(TargetFramework)' == 'net4.8'" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net4.8'">
+    <PackageReference Include="Microsoft.Bcl.Cryptography">
+      <Version>10.0.16</Version>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-windows'">
+    <PackageReference Include="Microsoft.Bcl.Cryptography">
+      <Version>10.0.16</Version>
+    </PackageReference>
+  </ItemGroup>
 </Project>

@@ -1,4 +1,4 @@
-﻿using GR.Collections;
+using GR.Collections;
 using RetroDevStudio;
 using RetroDevStudio.Types;
 using System;
@@ -56,7 +56,7 @@ namespace RetroDevStudio.Documents
         Size = new Size( 14, editLabelExplorerFilter.Height - 2 ),
         Visible = true,
         FlatStyle = FlatStyle.Flat,
-        Location = new Point( editLabelExplorerFilter.Control.Location.X + editLabelExplorerFilter.Control.Width - 15, 
+        Location = new Point( editLabelExplorerFilter.Control.Location.X + editLabelExplorerFilter.Control.Width - 15,
                               editLabelExplorerFilter.Control.Location.Y + 1 ),
         Cursor = Cursors.Arrow,
         BackColor = Color.Transparent
@@ -266,298 +266,306 @@ namespace RetroDevStudio.Documents
     private void RefreshNodes()
     {
       treeProject.BeginUpdate();
-      NodeRoot.Nodes.Clear();
-
-      if ( ActiveASMFileInfo == null )
+      try
       {
-        treeProject.EndUpdate();
-        return;
-      }
+        NodeRoot.Nodes.Clear();
 
-      if ( !_ExpandedNodesPerProject.ContainsKey( ActiveASMFileInfo ) )
-      {
-        _ExpandedNodesPerProject.Add( ActiveASMFileInfo, new GR.Collections.Map<string, bool>() );
-      }
-      var expandedNodes = _ExpandedNodesPerProject[ActiveASMFileInfo];
+        if ( ActiveASMFileInfo == null )
+        {
+          return;
+        }
 
-      IList<SymbolInfo>     sortedTokens = null;
+        if ( !_ExpandedNodesPerProject.ContainsKey( ActiveASMFileInfo ) )
+        {
+          _ExpandedNodesPerProject.Add( ActiveASMFileInfo, new GR.Collections.Map<string, bool>() );
+        }
+        var expandedNodes = _ExpandedNodesPerProject[ActiveASMFileInfo];
 
-      // sort by line number
-      switch ( Core.Settings.LabelExplorerSorting )
-      {
-        case SortBy.INDEX:
-          {
-            var sortedTokensInner = new GR.Collections.MultiMap<int, SymbolInfo>();
-            foreach ( KeyValuePair<string, SymbolInfo> token in LabelExplorerTokens )
+        IList<SymbolInfo>     sortedTokens = null;
+
+        // sort by line number
+        switch ( Core.Settings.LabelExplorerSorting )
+        {
+          case SortBy.INDEX:
             {
-              if ( !string.IsNullOrEmpty( Core.Settings.LabelExplorerFilter ) )
+              var sortedTokensInner = new GR.Collections.MultiMap<int, SymbolInfo>();
+              foreach ( KeyValuePair<string, SymbolInfo> token in LabelExplorerTokens )
               {
-                if ( token.Key.ToUpper().Contains( Core.Settings.LabelExplorerFilter.ToUpper() ) )
+                if ( !string.IsNullOrEmpty( Core.Settings.LabelExplorerFilter ) )
+                {
+                  if ( token.Key.ToUpper().Contains( Core.Settings.LabelExplorerFilter.ToUpper() ) )
+                  {
+                    sortedTokensInner.Add( token.Value.LineIndex, token.Value );
+                  }
+                }
+                else
                 {
                   sortedTokensInner.Add( token.Value.LineIndex, token.Value );
                 }
-              }
-              else
-              {
-                sortedTokensInner.Add( token.Value.LineIndex, token.Value );
-              }
 
+              }
+              sortedTokens = sortedTokensInner.Values;
             }
-            sortedTokens = sortedTokensInner.Values;
-          }
-          break;
-        case SortBy.ALPHABET:
-          {
-            var sortedTokensInner = new GR.Collections.MultiMap<string, SymbolInfo>();
-            foreach ( KeyValuePair<string, SymbolInfo> token in LabelExplorerTokens )
+            break;
+          case SortBy.ALPHABET:
             {
-              if ( !string.IsNullOrEmpty( Core.Settings.LabelExplorerFilter ) )
+              var sortedTokensInner = new GR.Collections.MultiMap<string, SymbolInfo>();
+              foreach ( KeyValuePair<string, SymbolInfo> token in LabelExplorerTokens )
               {
-                if ( token.Key.ToUpper().Contains( Core.Settings.LabelExplorerFilter.ToUpper() ) )
+                if ( !string.IsNullOrEmpty( Core.Settings.LabelExplorerFilter ) )
+                {
+                  if ( token.Key.ToUpper().Contains( Core.Settings.LabelExplorerFilter.ToUpper() ) )
+                  {
+                    sortedTokensInner.Add( token.Key.ToUpper(), token.Value );
+                  }
+                }
+                else
                 {
                   sortedTokensInner.Add( token.Key.ToUpper(), token.Value );
                 }
               }
-              else
-              {
-                sortedTokensInner.Add( token.Key.ToUpper(), token.Value );
-              }
+              sortedTokens = sortedTokensInner.Values;
             }
-            sortedTokens = sortedTokensInner.Values;
-          }
-          break;
-        case SortBy.TYPE:
-          {
-            var sortedTokensInner = new GR.Collections.MultiMap<SymbolInfo.Types, SymbolInfo>();
-            foreach ( KeyValuePair<string, SymbolInfo> token in LabelExplorerTokens )
+            break;
+          case SortBy.TYPE:
             {
-              sortedTokensInner.Add( token.Value.Type, token.Value );
+              var sortedTokensInner = new GR.Collections.MultiMap<SymbolInfo.Types, SymbolInfo>();
+              foreach ( KeyValuePair<string, SymbolInfo> token in LabelExplorerTokens )
+              {
+                sortedTokensInner.Add( token.Value.Type, token.Value );
+              }
+              sortedTokens = sortedTokensInner.Values;
             }
-            sortedTokens = sortedTokensInner.Values;
-          }
-          break;
-      }
+            break;
+        }
 
-      string curZone = "";
+        string curZone = "";
 
-      var parentNode = new DecentForms.TreeView.TreeNode();
-      parentNode = new DecentForms.TreeView.TreeNode();
-      parentNode.Text = "Global Zone";
-      parentNode.ImageIndex = 0;
-      NodeRoot.Nodes.Add( parentNode );
-      var globalZone = parentNode;
+        var parentNode = new DecentForms.TreeView.TreeNode();
+        parentNode = new DecentForms.TreeView.TreeNode();
+        parentNode.Text = "Global Zone";
+        parentNode.ImageIndex = 0;
+        NodeRoot.Nodes.Add( parentNode );
+        var globalZone = parentNode;
 
-      var zoneNodes = new Dictionary<string, DecentForms.TreeView.TreeNode>();
-      zoneNodes.Add( parentNode.Text, globalZone );
+        var zoneNodes = new Dictionary<string, DecentForms.TreeView.TreeNode>();
+        zoneNodes.Add( parentNode.Text, globalZone );
 
-      // add zone nodes first
-      // TODO - slow here
-      foreach ( var token in sortedTokens )
-      {
-        if ( token.Type == SymbolInfo.Types.ZONE )
+        // add zone nodes first
+        // TODO - slow here
+        foreach ( var token in sortedTokens )
         {
-          if ( zoneNodes.ContainsKey( token.Zone ) )
+          if ( token.Type == SymbolInfo.Types.ZONE )
+          {
+            if ( zoneNodes.ContainsKey( token.Zone ) )
+            {
+              continue;
+            }
+            var node = new System.Windows.Forms.TreeNode();
+
+            node.Text = token.Name;
+            node.Tag = token;
+
+            parentNode = new DecentForms.TreeView.TreeNode();
+            parentNode.Text = token.Zone;
+            parentNode.ImageIndex = 0;
+            NodeRoot.Nodes.Add( parentNode );
+            parentNode.Tag = token;
+
+            zoneNodes.Add( parentNode.Text, parentNode );
+          }
+        }
+
+        // now add child nodes
+        parentNode = globalZone;
+        foreach ( var token in sortedTokens )
+        {
+          if ( token.Type == SymbolInfo.Types.ZONE )
+          {
+            curZone = token.Zone;
+            parentNode = zoneNodes[token.Zone];
+            continue;
+          }
+          if ( token.Type == SymbolInfo.Types.TEMP_LABEL )
           {
             continue;
           }
-          var node = new System.Windows.Forms.TreeNode();
+
+          var   node = new DecentForms.TreeView.TreeNode();
+          bool  addNode = true;
+          bool  addToGlobalNode = false;
 
           node.Text = token.Name;
           node.Tag = token;
 
-          parentNode = new DecentForms.TreeView.TreeNode();
-          parentNode.Text = token.Zone;
-          parentNode.ImageIndex = 0;
-          NodeRoot.Nodes.Add( parentNode );
-          parentNode.Tag = token;
-
-          zoneNodes.Add( parentNode.Text, parentNode );
-        }
-      }
-
-      // now add child nodes
-      parentNode = globalZone;
-      foreach ( var token in sortedTokens )
-      {
-        if ( token.Type == SymbolInfo.Types.ZONE )
-        {
-          curZone = token.Zone;
-          parentNode = zoneNodes[token.Zone];
-          continue;
-        }
-        if ( token.Type == SymbolInfo.Types.TEMP_LABEL )
-        {
-          continue;
-        }
-
-        var   node = new DecentForms.TreeView.TreeNode();
-        bool  addNode = true;
-        bool  addToGlobalNode = false;
-
-        node.Text = token.Name;
-        node.Tag = token;
-
-        switch ( token.Type )
-        {
-          case SymbolInfo.Types.VARIABLE_NUMBER:
-            node.Text += " = Number";
-            break;
-          case SymbolInfo.Types.VARIABLE_STRING:
-            node.Text += " = String";
-            break;
-          case SymbolInfo.Types.VARIABLE_ARRAY:
-            node.Text += " = Array";
-            break;
-          case SymbolInfo.Types.VARIABLE_INTEGER:
-            node.Text += " = Integer";
-            break;
-          case SymbolInfo.Types.TEXT_LABEL:
-            node.Text += " = Label";
-            break;
-          case SymbolInfo.Types.CONSTANT_STRING:
-            node.Text += " = " + token.String;
-            break;
-          case SymbolInfo.Types.CONSTANT_1:
-          case SymbolInfo.Types.CONSTANT_2:
-            node.ImageIndex = 2;
-            node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
-            break;
-          case SymbolInfo.Types.LABEL:
-            if ( ( token.Name.Contains( "." ) )
-            &&   ( !Core.Settings.LabelExplorerShowLocalLabels ) )
-            {
-              addNode = false;
-            }
-            if ( ( token.Name.StartsWith( RetroDevStudio.Parser.ASMFileParser.INTERNAL_LOCAL_LABEL_PREFIX ) )
-            &&   ( !Core.Settings.LabelExplorerShowShortCutLabels ) )
-            {
-              addNode = false;
-            }
-            node.ImageIndex = 1;
-            node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
-            break;
-          case SymbolInfo.Types.PREPROCESSOR_LABEL:
-          case SymbolInfo.Types.PREPROCESSOR_CONSTANT_1:
-          case SymbolInfo.Types.PREPROCESSOR_CONSTANT_2:
-            node.ImageIndex = 3;
-            node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
-            break;
-          case SymbolInfo.Types.UNKNOWN:
-            break;
-        }
-
-        if ( !addNode )
-        {
-          continue;
-        }
-
-        // add references
-        foreach ( var reference in token.References )
-        {
-          var subNode = new DecentForms.TreeView.TreeNode();
-
-          if ( ( reference.Key > -1 )
-          &&   ( ActiveASMFileInfo.FindTrueLineSource( reference.Key, out string filename, out int localLine ) ) )
+          switch ( token.Type )
           {
-            if ( reference.Value.TokenInfo != null )
+            case SymbolInfo.Types.VARIABLE_NUMBER:
+              node.Text += " = Number";
+              break;
+            case SymbolInfo.Types.VARIABLE_STRING:
+              node.Text += " = String";
+              break;
+            case SymbolInfo.Types.VARIABLE_ARRAY:
+              node.Text += " = Array";
+              break;
+            case SymbolInfo.Types.VARIABLE_INTEGER:
+              node.Text += " = Integer";
+              break;
+            case SymbolInfo.Types.TEXT_LABEL:
+              node.Text += " = Label";
+              break;
+            case SymbolInfo.Types.CONSTANT_STRING:
+              node.Text += " = " + token.String;
+              break;
+            case SymbolInfo.Types.CONSTANT_1:
+            case SymbolInfo.Types.CONSTANT_2:
+              node.ImageIndex = 2;
+              node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
+              break;
+            case SymbolInfo.Types.LABEL:
+              if ( ( token.Name.Contains( "." ) )
+              &&   ( !Core.Settings.LabelExplorerShowLocalLabels ) )
+              {
+                addNode = false;
+              }
+              if ( ( token.Name.StartsWith( RetroDevStudio.Parser.ASMFileParser.INTERNAL_LOCAL_LABEL_PREFIX ) )
+              &&   ( !Core.Settings.LabelExplorerShowShortCutLabels ) )
+              {
+                addNode = false;
+              }
+              node.ImageIndex = 1;
+              node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
+              break;
+            case SymbolInfo.Types.PREPROCESSOR_LABEL:
+            case SymbolInfo.Types.PREPROCESSOR_CONSTANT_1:
+            case SymbolInfo.Types.PREPROCESSOR_CONSTANT_2:
+              node.ImageIndex = 3;
+              node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
+              break;
+            case SymbolInfo.Types.UNKNOWN:
+              break;
+          }
+
+          if ( !addNode )
+          {
+            continue;
+          }
+
+          // add references
+          foreach ( var reference in token.References )
+          {
+            var subNode = new DecentForms.TreeView.TreeNode();
+
+            if ( ( reference.Key > -1 )
+            &&   ( ActiveASMFileInfo.FindTrueLineSource( reference.Key, out string filename, out int localLine ) ) )
             {
-              subNode.Text = $"{GR.Path.GetFileName( filename )}({localLine + 1}), ({reference.Value.TokenInfo.StartPos}:{reference.Value.TokenInfo.StartPos + reference.Value.TokenInfo.Length - 1})";
+              if ( reference.Value.TokenInfo != null )
+              {
+                subNode.Text = $"{GR.Path.GetFileName( filename )}({localLine + 1}), ({reference.Value.TokenInfo.StartPos}:{reference.Value.TokenInfo.StartPos + reference.Value.TokenInfo.Length - 1})";
+              }
+              else
+              {
+                subNode.Text = $"{GR.Path.GetFileName( filename )}({localLine + 1}), ({token.CharIndex}:{token.CharIndex + token.Length - 1})";
+              }
+            }
+            else if ( reference.Key == -1 )
+            {
+              subNode.Text = $"Predefined symbol";
             }
             else
             {
-              subNode.Text = $"{GR.Path.GetFileName( filename )}({localLine + 1}), ({token.CharIndex}:{token.CharIndex + token.Length - 1})";
+              subNode.Text = $"Line {reference.Key + 1}";
             }
+            subNode.Tag = reference;
+
+            node.Nodes.Add( subNode );
           }
-          else if ( reference.Key == -1 )
+
+          if ( ( !token.Name.StartsWith( curZone + "." ) )
+          &&   ( !token.Name.StartsWith( RetroDevStudio.Parser.ASMFileParser.INTERNAL_LOCAL_LABEL_PREFIX ) ) )
           {
-            subNode.Text = $"Predefined symbol";
+            addToGlobalNode = true;
           }
-          else
+          int     dotPos = token.Name.IndexOf( '.' );
+          string  tokenZone = token.Zone;
+          if ( ( dotPos != -1 )
+          &&   ( dotPos > 0 ) )
           {
-            subNode.Text = $"Line {reference.Key + 1}";
+            tokenZone = token.Name.Substring( 0, dotPos );
+            addToGlobalNode = false;
           }
-          subNode.Tag = reference;
 
-          node.Nodes.Add( subNode );
-        }
-
-        if ( ( !token.Name.StartsWith( curZone + "." ) )
-        &&   ( !token.Name.StartsWith( RetroDevStudio.Parser.ASMFileParser.INTERNAL_LOCAL_LABEL_PREFIX ) ) )
-        {
-          addToGlobalNode = true;
-        }
-        int     dotPos = token.Name.IndexOf( '.' );
-        string  tokenZone = token.Zone;
-        if ( ( dotPos != -1 )
-        &&   ( dotPos > 0 ) )
-        {
-          tokenZone = token.Name.Substring( 0, dotPos );
-          addToGlobalNode = false;
-        }
-
-        // cut off zone
-        try
-        {
-          // find parent node
-          if ( ( string.IsNullOrEmpty( tokenZone ) )
-          ||   ( !zoneNodes.ContainsKey( tokenZone ) )
-          ||   ( addToGlobalNode ) )
+          // cut off zone
+          try
           {
-            globalZone.Nodes.Add( node );
-            if ( ( expandedNodes.ContainsKey( globalZone.Text ) )
-            &&   ( expandedNodes[globalZone.Text] ) )
+            // find parent node
+            if ( ( string.IsNullOrEmpty( tokenZone ) )
+            ||   ( !zoneNodes.ContainsKey( tokenZone ) )
+            ||   ( addToGlobalNode ) )
             {
-              globalZone.Expand();
+              globalZone.Nodes.Add( node );
+              if ( ( expandedNodes.ContainsKey( globalZone.Text ) )
+              &&   ( expandedNodes[globalZone.Text] ) )
+              {
+                globalZone.Expand();
+              }
+            }
+            else
+            {
+              if ( !zoneNodes.ContainsKey( tokenZone ) )
+              {
+                var zoneNode = new DecentForms.TreeView.TreeNode();
+
+                zoneNode.Text = tokenZone;
+                zoneNode.Tag  = null;
+                zoneNode.ImageIndex = 0;
+                NodeRoot.Nodes.Add( zoneNode );
+                zoneNodes.Add( zoneNode.Text, zoneNode );
+              }
+              var   parentZoneNode = zoneNodes[tokenZone];
+
+              dotPos = node.Text.IndexOf( '.' );
+              string    nodeParentText = parentZoneNode.Text;
+              if ( dotPos != -1 )
+              {
+                node.Text = node.Text.Substring( dotPos );
+              }
+              parentZoneNode.Nodes.Add( node );
+
+              if ( ( ( expandedNodes.ContainsKey( nodeParentText ) )
+              ||     ( expandedNodes.ContainsKey( GenerateNodeKey( parentZoneNode ) ) ) )
+              &&   ( expandedNodes[nodeParentText] ) )
+              {
+                parentZoneNode.Expand();
+              }
             }
           }
-          else 
+          catch ( Exception ex )
           {
-            if ( !zoneNodes.ContainsKey( tokenZone ) )
-            {
-              var zoneNode = new DecentForms.TreeView.TreeNode();
-
-              zoneNode.Text = tokenZone;
-              zoneNode.Tag  = null;
-              zoneNode.ImageIndex = 0;
-              NodeRoot.Nodes.Add( zoneNode );
-              zoneNodes.Add( zoneNode.Text, zoneNode );
-            }
-            var   parentZoneNode = zoneNodes[tokenZone];
-
-            dotPos = node.Text.IndexOf( '.' );
-            string    nodeParentText = parentZoneNode.Text;
-            if ( dotPos != -1 )
-            {
-              node.Text = node.Text.Substring( dotPos );
-            }
-            parentZoneNode.Nodes.Add( node );
-
-            if ( ( ( expandedNodes.ContainsKey( nodeParentText ) )
-            ||     ( expandedNodes.ContainsKey( GenerateNodeKey( parentZoneNode ) ) ) )
-            &&   ( expandedNodes[nodeParentText] ) )
-            {
-              parentZoneNode.Expand();
-            }
+            Core.AddToOutputLine( "Error while refreshing label explorer, cutting off zone: " + ex.Message );
+          }
+          if ( expandedNodes.ContainsKey( GenerateNodeKey( node ) ) )
+          {
+            node.Expand();
           }
         }
-        catch ( Exception ex )
+
+        NodeRoot.Expand();
+
+        if ( expandedNodes.ContainsKey( GenerateNodeKey( globalZone ) ) )
         {
-          Debug.Log( ex.Message );
-        }
-        if ( expandedNodes.ContainsKey( GenerateNodeKey( node ) ) )
-        {
-          node.Expand();
+          globalZone.Expand();
         }
       }
-
-      NodeRoot.Expand();
-
-      if ( expandedNodes.ContainsKey( GenerateNodeKey( globalZone ) ) )
+      catch ( Exception ex )
       {
-        globalZone.Expand();
+        Core.AddToOutputLine( "Error while refreshing label explorer: " + ex.Message );
       }
-
-      treeProject.EndUpdate();
+      finally
+      {
+        treeProject.EndUpdate();
+      }
     }
 
 
@@ -739,6 +747,19 @@ namespace RetroDevStudio.Documents
 
       StoreOpenNodes();
       RefreshNodes();
+    }
+
+
+
+    private void treeProject_KeyDown( object sender, KeyEventArgs e )
+    {
+      if ( e.KeyCode == System.Windows.Forms.Keys.F3 )
+      {
+        var dump = treeProject.DumpNodes();
+        Core.AddToOutputLine( "Tree dump:\r\n" + dump );
+        e.Handled = true;
+        e.SuppressKeyPress = true;
+      }
     }
 
 

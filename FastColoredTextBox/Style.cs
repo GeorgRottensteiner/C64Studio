@@ -156,10 +156,6 @@ namespace FastColoredTextBoxNS
                     bool lastCharWasTab = false;
                     for (int i = range.Start.iChar; i < range.End.iChar; i++)
                     {
-                      if ( line[i].c == '\t' )
-                      {
-              int xxx = 2;
-                      }
                       //draw char
                       if ( ( line[i].c != '\t' )
                       ||   ( !range.tb.EnableTabCharacter )

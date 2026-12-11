@@ -1,4 +1,4 @@
-﻿using RetroDevStudio;
+using RetroDevStudio;
 using RetroDevStudio.Types;
 using System;
 using System.Collections.Generic;
@@ -200,273 +200,283 @@ namespace RetroDevStudio.Documents
     private void RefreshNodes()
     {
       treeProject.BeginUpdate();
-      NodeRoot.Nodes.Clear();
-
-      if ( ActiveASMFileInfo == null )
+      try
       {
-        treeProject.EndUpdate();
-        return;
-      }
+        NodeRoot.Nodes.Clear();
 
-      if ( !_ExpandedNodesPerProject.ContainsKey( ActiveASMFileInfo ) )
-      {
-        _ExpandedNodesPerProject.Add( ActiveASMFileInfo, new GR.Collections.Map<string, bool>() );
-      }
-      var expandedNodes = _ExpandedNodesPerProject[ActiveASMFileInfo];
+        if ( ActiveASMFileInfo == null )
+        {
+          treeProject.EndUpdate();
+          return;
+        }
 
-      IList<SymbolInfo>     sortedTokens = null;
+        if ( !_ExpandedNodesPerProject.ContainsKey( ActiveASMFileInfo ) )
+        {
+          _ExpandedNodesPerProject.Add( ActiveASMFileInfo, new GR.Collections.Map<string, bool>() );
+        }
+        var expandedNodes = _ExpandedNodesPerProject[ActiveASMFileInfo];
 
-      // sort by line number
-      switch ( Core.Settings.OutlineSorting )
-      {
-        case SortBy.INDEX:
-          {
-            GR.Collections.MultiMap<int, SymbolInfo> sortedTokensInner = new GR.Collections.MultiMap<int, SymbolInfo>();
-            foreach ( KeyValuePair<string, SymbolInfo> token in OutlineTokens )
+        IList<SymbolInfo>     sortedTokens = null;
+
+        // sort by line number
+        switch ( Core.Settings.OutlineSorting )
+        {
+          case SortBy.INDEX:
             {
-              if ( !string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
+              GR.Collections.MultiMap<int, SymbolInfo> sortedTokensInner = new GR.Collections.MultiMap<int, SymbolInfo>();
+              foreach ( KeyValuePair<string, SymbolInfo> token in OutlineTokens )
               {
-                if ( token.Key.ToUpper().Contains( Core.Settings.OutlineFilter.ToUpper() ) )
+                if ( !string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
+                {
+                  if ( token.Key.ToUpper().Contains( Core.Settings.OutlineFilter.ToUpper() ) )
+                  {
+                    sortedTokensInner.Add( token.Value.LineIndex, token.Value );
+                  }
+                }
+                else
                 {
                   sortedTokensInner.Add( token.Value.LineIndex, token.Value );
                 }
               }
-              else
+              foreach ( var macro in ActiveASMFileInfo.Macros )
               {
-                sortedTokensInner.Add( token.Value.LineIndex, token.Value );
+                if ( string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
+                {
+                  sortedTokensInner.Add( macro.Value.LineIndex, macro.Value.Symbol );
+                }
+                else if ( macro.Key.first.ToUpper().Contains( Core.Settings.OutlineFilter.ToUpper() ) )
+                {
+                  sortedTokensInner.Add( macro.Value.LineIndex, macro.Value.Symbol );
+                }
               }
+              sortedTokens = sortedTokensInner.Values;
             }
-            foreach ( var macro in ActiveASMFileInfo.Macros )
+            break;
+          case SortBy.ALPHABET:
             {
-              if ( string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
+              GR.Collections.MultiMap<string, SymbolInfo> sortedTokensInner = new GR.Collections.MultiMap<string, SymbolInfo>();
+              foreach ( KeyValuePair<string, SymbolInfo> token in OutlineTokens )
               {
-                sortedTokensInner.Add( macro.Value.LineIndex, macro.Value.Symbol );
-              }
-              else if ( macro.Key.first.ToUpper().Contains( Core.Settings.OutlineFilter.ToUpper() ) )
-              {
-                sortedTokensInner.Add( macro.Value.LineIndex, macro.Value.Symbol );
-              }
-            }
-            sortedTokens = sortedTokensInner.Values;
-          }
-          break;
-        case SortBy.ALPHABET:
-          {
-            GR.Collections.MultiMap<string, SymbolInfo> sortedTokensInner = new GR.Collections.MultiMap<string, SymbolInfo>();
-            foreach ( KeyValuePair<string, SymbolInfo> token in OutlineTokens )
-            {
-              if ( !string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
-              {
-                if ( token.Key.ToUpper().Contains( Core.Settings.OutlineFilter.ToUpper() ) )
+                if ( !string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
+                {
+                  if ( token.Key.ToUpper().Contains( Core.Settings.OutlineFilter.ToUpper() ) )
+                  {
+                    sortedTokensInner.Add( token.Key.ToUpper(), token.Value );
+                  }
+                }
+                else
                 {
                   sortedTokensInner.Add( token.Key.ToUpper(), token.Value );
                 }
               }
-              else
+              foreach ( var macro in ActiveASMFileInfo.Macros )
               {
-                sortedTokensInner.Add( token.Key.ToUpper(), token.Value );
+                if ( string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
+                {
+                  sortedTokensInner.Add( macro.Key.first.ToUpper(), macro.Value.Symbol );
+                }
+                else if ( macro.Key.first.ToUpper().Contains( Core.Settings.OutlineFilter.ToUpper() ) )
+                {
+                  sortedTokensInner.Add( macro.Key.first.ToUpper(), macro.Value.Symbol );
+                }
               }
+              sortedTokens = sortedTokensInner.Values;
             }
-            foreach ( var macro in ActiveASMFileInfo.Macros )
+            break;
+          case SortBy.TYPE:
             {
-              if ( string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
+              var sortedTokensInner = new GR.Collections.MultiMap<SymbolInfo.Types, SymbolInfo>();
+              foreach ( KeyValuePair<string, SymbolInfo> token in OutlineTokens )
               {
-                sortedTokensInner.Add( macro.Key.first.ToUpper(), macro.Value.Symbol );
+                sortedTokensInner.Add( token.Value.Type, token.Value );
               }
-              else if ( macro.Key.first.ToUpper().Contains( Core.Settings.OutlineFilter.ToUpper() ) )
+              foreach ( var macro in ActiveASMFileInfo.Macros )
               {
-                sortedTokensInner.Add( macro.Key.first.ToUpper(), macro.Value.Symbol );
+                if ( string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
+                {
+                  sortedTokensInner.Add( SymbolInfo.Types.MACRO, macro.Value.Symbol );
+                }
               }
+              sortedTokens = sortedTokensInner.Values;
             }
-            sortedTokens = sortedTokensInner.Values;
-          }
-          break;
-        case SortBy.TYPE:
-          {
-            var sortedTokensInner = new GR.Collections.MultiMap<SymbolInfo.Types, SymbolInfo>();
-            foreach ( KeyValuePair<string, SymbolInfo> token in OutlineTokens )
-            {
-              sortedTokensInner.Add( token.Value.Type, token.Value );
-            }
-            foreach ( var macro in ActiveASMFileInfo.Macros )
-            {
-              if ( string.IsNullOrEmpty( Core.Settings.OutlineFilter ) )
-              {
-                sortedTokensInner.Add( SymbolInfo.Types.MACRO, macro.Value.Symbol );
-              }
-            }
-            sortedTokens = sortedTokensInner.Values;
-          }
-          break;
-      }
+            break;
+        }
 
-      string curZone = "";
+        string curZone = "";
 
-      var parentNode = new DecentForms.TreeView.TreeNode();
-      parentNode = new DecentForms.TreeView.TreeNode();
-      parentNode.Text = "Global Zone";
-      parentNode.ImageIndex = 0;
-      NodeRoot.Nodes.Add( parentNode );
-      var globalZone = parentNode;
+        var parentNode = new DecentForms.TreeView.TreeNode();
+        parentNode = new DecentForms.TreeView.TreeNode();
+        parentNode.Text = "Global Zone";
+        parentNode.ImageIndex = 0;
+        NodeRoot.Nodes.Add( parentNode );
+        var globalZone = parentNode;
 
-      var zoneNodes = new Dictionary<string, DecentForms.TreeView.TreeNode>();
-      zoneNodes.Add( parentNode.Text, globalZone );
+        var zoneNodes = new Dictionary<string, DecentForms.TreeView.TreeNode>();
+        zoneNodes.Add( parentNode.Text, globalZone );
 
-      // add zone nodes first
-      foreach ( var token in sortedTokens )
-      {
-        if ( token.Type == SymbolInfo.Types.ZONE )
+        // add zone nodes first
+        foreach ( var token in sortedTokens )
         {
-          if ( zoneNodes.ContainsKey( token.Zone ) )
+          if ( token.Type == SymbolInfo.Types.ZONE )
+          {
+            if ( zoneNodes.ContainsKey( token.Zone ) )
+            {
+              continue;
+            }
+            var node = new System.Windows.Forms.TreeNode();
+
+            node.Text = token.Name;
+            node.Tag = token;
+
+            parentNode = new DecentForms.TreeView.TreeNode();
+            parentNode.Text = token.Zone;
+            parentNode.ImageIndex = 0;
+            NodeRoot.Nodes.Add( parentNode );
+            parentNode.Tag = token;
+
+            zoneNodes.Add( parentNode.Text, parentNode );
+          }
+        }
+
+        // now add child nodes
+        parentNode = globalZone;
+        foreach ( var token in sortedTokens )
+        {
+          if ( token.Type == SymbolInfo.Types.ZONE )
+          {
+            curZone = token.Zone;
+            parentNode = zoneNodes[token.Zone];
+            continue;
+          }
+          if ( token.Type == SymbolInfo.Types.TEMP_LABEL )
           {
             continue;
           }
-          var node = new System.Windows.Forms.TreeNode();
+
+          var   node = new DecentForms.TreeView.TreeNode();
+          bool  addNode = true;
+          bool  addToGlobalNode = false;
 
           node.Text = token.Name;
           node.Tag = token;
 
-          parentNode = new DecentForms.TreeView.TreeNode();
-          parentNode.Text = token.Zone;
-          parentNode.ImageIndex = 0;
-          NodeRoot.Nodes.Add( parentNode );
-          parentNode.Tag = token;
+          switch ( token.Type )
+          {
+            case SymbolInfo.Types.VARIABLE_NUMBER:
+              node.Text += " = Number";
+              break;
+            case SymbolInfo.Types.VARIABLE_STRING:
+              node.Text += " = String";
+              break;
+            case SymbolInfo.Types.VARIABLE_ARRAY:
+              node.Text += " = Array";
+              break;
+            case SymbolInfo.Types.VARIABLE_INTEGER:
+              node.Text += " = Integer";
+              break;
+            case SymbolInfo.Types.TEXT_LABEL:
+              node.Text += " = Label";
+              break;
+            case SymbolInfo.Types.CONSTANT_STRING:
+              node.Text += " = " + token.String;
+              break;
+            case SymbolInfo.Types.CONSTANT_1:
+            case SymbolInfo.Types.CONSTANT_2:
+              node.ImageIndex = 2;
+              node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
+              break;
+            case SymbolInfo.Types.LABEL:
+              if ( ( token.Name.Contains( "." ) )
+              &&   ( !Core.Settings.OutlineShowLocalLabels ) )
+              {
+                addNode = false;
+              }
+              if ( ( token.Name.StartsWith( RetroDevStudio.Parser.ASMFileParser.INTERNAL_LOCAL_LABEL_PREFIX ) )
+              &&   ( !Core.Settings.OutlineShowShortCutLabels ) )
+              {
+                addNode = false;
+              }
+              node.ImageIndex = 1;
+              node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
+              break;
+            case SymbolInfo.Types.PREPROCESSOR_LABEL:
+            case SymbolInfo.Types.PREPROCESSOR_CONSTANT_1:
+            case SymbolInfo.Types.PREPROCESSOR_CONSTANT_2:
+              node.ImageIndex = 3;
+              node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
+              break;
+            case SymbolInfo.Types.UNKNOWN:
+              break;
+            case SymbolInfo.Types.MACRO:
+              node.ImageIndex = 4;
+              if ( ActiveASMFileInfo.Macros[new GR.Generic.Tupel<string,int>( token.Name, token.NumArguments )].ParameterNames.Count > 0 ) 
+              {
+                node.Text += " " + string.Join( ", ", ActiveASMFileInfo.Macros[new GR.Generic.Tupel<string, int>( token.Name, token.NumArguments )].ParameterNames.ToArray() );
+              }
+              break;
+          }
 
-          zoneNodes.Add( parentNode.Text, parentNode );
+          if ( !addNode )
+          {
+            continue;
+          }
+
+          if ( ( !token.Name.StartsWith( curZone + "." ) )
+          &&   ( !token.Name.StartsWith( RetroDevStudio.Parser.ASMFileParser.INTERNAL_LOCAL_LABEL_PREFIX ) ) )
+          {
+            addToGlobalNode = true;
+          }
+
+          // cut off zone
+          try
+          {
+            // find parent node
+            if ( ( string.IsNullOrEmpty( token.Zone ) )
+            ||   ( !zoneNodes.ContainsKey( token.Zone ) )
+            ||   ( addToGlobalNode ) )
+            {
+              globalZone.Nodes.Add( node );
+              if ( ( expandedNodes.ContainsKey( globalZone.Text ) )
+              &&   ( expandedNodes[globalZone.Text] ) )
+              {
+                globalZone.Expand();
+              }
+            }
+            else 
+            {
+              var   parentZoneNode = zoneNodes[token.Zone];
+
+              int dotPos = node.Text.IndexOf( '.' );
+              string    nodeParentText = parentZoneNode.Text;
+              if ( dotPos != -1 )
+              {
+                node.Text = node.Text.Substring( dotPos );
+              }
+              parentZoneNode.Nodes.Add( node );
+
+              if ( ( expandedNodes.ContainsKey( nodeParentText ) )
+              &&   ( expandedNodes[nodeParentText] ) )
+              {
+                parentZoneNode.Expand();
+              }
+            }
+          }
+          catch ( Exception ex )
+          {
+            Debug.Log( ex.Message );
+          }
+
         }
+        NodeRoot.Expand();
       }
-
-      // now add child nodes
-      parentNode = globalZone;
-      foreach ( var token in sortedTokens )
+      catch ( Exception ex )
       {
-        if ( token.Type == SymbolInfo.Types.ZONE )
-        {
-          curZone = token.Zone;
-          parentNode = zoneNodes[token.Zone];
-          continue;
-        }
-        if ( token.Type == SymbolInfo.Types.TEMP_LABEL )
-        {
-          continue;
-        }
-
-        var   node = new DecentForms.TreeView.TreeNode();
-        bool  addNode = true;
-        bool  addToGlobalNode = false;
-
-        node.Text = token.Name;
-        node.Tag = token;
-
-        switch ( token.Type )
-        {
-          case SymbolInfo.Types.VARIABLE_NUMBER:
-            node.Text += " = Number";
-            break;
-          case SymbolInfo.Types.VARIABLE_STRING:
-            node.Text += " = String";
-            break;
-          case SymbolInfo.Types.VARIABLE_ARRAY:
-            node.Text += " = Array";
-            break;
-          case SymbolInfo.Types.VARIABLE_INTEGER:
-            node.Text += " = Integer";
-            break;
-          case SymbolInfo.Types.TEXT_LABEL:
-            node.Text += " = Label";
-            break;
-          case SymbolInfo.Types.CONSTANT_STRING:
-            node.Text += " = " + token.String;
-            break;
-          case SymbolInfo.Types.CONSTANT_1:
-          case SymbolInfo.Types.CONSTANT_2:
-            node.ImageIndex = 2;
-            node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
-            break;
-          case SymbolInfo.Types.LABEL:
-            if ( ( token.Name.Contains( "." ) )
-            &&   ( !Core.Settings.OutlineShowLocalLabels ) )
-            {
-              addNode = false;
-            }
-            if ( ( token.Name.StartsWith( RetroDevStudio.Parser.ASMFileParser.INTERNAL_LOCAL_LABEL_PREFIX ) )
-            &&   ( !Core.Settings.OutlineShowShortCutLabels ) )
-            {
-              addNode = false;
-            }
-            node.ImageIndex = 1;
-            node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
-            break;
-          case SymbolInfo.Types.PREPROCESSOR_LABEL:
-          case SymbolInfo.Types.PREPROCESSOR_CONSTANT_1:
-          case SymbolInfo.Types.PREPROCESSOR_CONSTANT_2:
-            node.ImageIndex = 3;
-            node.Text += " = $" + token.AddressOrValue.ToString( "X4" );
-            break;
-          case SymbolInfo.Types.UNKNOWN:
-            break;
-          case SymbolInfo.Types.MACRO:
-            node.ImageIndex = 4;
-            if ( ActiveASMFileInfo.Macros[new GR.Generic.Tupel<string,int>( token.Name, token.NumArguments )].ParameterNames.Count > 0 ) 
-            {
-              node.Text += " " + string.Join( ", ", ActiveASMFileInfo.Macros[new GR.Generic.Tupel<string, int>( token.Name, token.NumArguments )].ParameterNames.ToArray() );
-            }
-            break;
-        }
-
-        if ( !addNode )
-        {
-          continue;
-        }
-
-        if ( ( !token.Name.StartsWith( curZone + "." ) )
-        &&   ( !token.Name.StartsWith( RetroDevStudio.Parser.ASMFileParser.INTERNAL_LOCAL_LABEL_PREFIX ) ) )
-        {
-          addToGlobalNode = true;
-        }
-
-        // cut off zone
-        try
-        {
-          // find parent node
-          if ( ( string.IsNullOrEmpty( token.Zone ) )
-          ||   ( !zoneNodes.ContainsKey( token.Zone ) )
-          ||   ( addToGlobalNode ) )
-          {
-            globalZone.Nodes.Add( node );
-            if ( ( expandedNodes.ContainsKey( globalZone.Text ) )
-            &&   ( expandedNodes[globalZone.Text] ) )
-            {
-              globalZone.Expand();
-            }
-          }
-          else 
-          {
-            var   parentZoneNode = zoneNodes[token.Zone];
-
-            int dotPos = node.Text.IndexOf( '.' );
-            string    nodeParentText = parentZoneNode.Text;
-            if ( dotPos != -1 )
-            {
-              node.Text = node.Text.Substring( dotPos );
-            }
-            parentZoneNode.Nodes.Add( node );
-
-            if ( ( expandedNodes.ContainsKey( nodeParentText ) )
-            &&   ( expandedNodes[nodeParentText] ) )
-            {
-              parentZoneNode.Expand();
-            }
-          }
-        }
-        catch ( Exception ex )
-        {
-          Debug.Log( ex.Message );
-        }
-
+        Core.AddToOutputLine( "Error while refreshing label explorer: " + ex.Message );
       }
-      NodeRoot.Expand();
-      treeProject.EndUpdate();
+      finally
+      {
+        treeProject.EndUpdate();
+      }
     }
 
 
