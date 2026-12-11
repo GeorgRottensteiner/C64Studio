@@ -428,8 +428,10 @@ namespace RetroDevStudio
             {
               ++numCharsToAdd;
             }
-            if ( numBytesInLine + numCharsToAdd > WrapCharCount )
+            if ( ( !firstByte )
+            &&   ( numBytesInLine + numCharsToAdd > WrapCharCount ) )
             {
+              // keep at least one value per line, an empty DATA line would not advance dataPos
               break;
             }
 
