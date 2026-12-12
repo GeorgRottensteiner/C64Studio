@@ -37,7 +37,7 @@ namespace RetroDevStudio
     public event BaseDocument.DocumentEventHandler DocumentEvent;
 
     private Thread                    m_EmulatorThread;
-
+    private readonly ManualResetEvent m_EmulatorStopEvent = new ManualResetEvent( false );
 
 
     public Tiny64Debugger( StudioCore Core ) : base( Core, false, "" )
@@ -60,7 +60,9 @@ namespace RetroDevStudio
         }
         else
         {
-          Thread.Sleep( 500 );
+          // Warten statt Sleep: DisconnectFromEmulator weckt den Thread, damit Join()
+          // den UI-Thread nicht bis zu 500 ms blockiert.
+          m_EmulatorStopEvent.WaitOne( 500 );
         }
       }
     }
@@ -118,9 +120,20 @@ namespace RetroDevStudio
       }
       m_IsCartridge = IsCartridge;
 
+      // Ein Thread laesst sich nach seinem Ende nicht erneut starten (ThreadStateException,
+      // belegt beim Wiederverbinden). Nur ein noch nie gestarteter Thread ist startbar.
+      if ( ( m_EmulatorThread == null )
+      ||   ( m_EmulatorThread.ThreadState != System.Threading.ThreadState.Unstarted ) )
+      {
+        m_EmulatorThread = new Thread( new ThreadStart( EmulatorUpdate ) );
+      }
+
+      m_EmulatorStopEvent.Reset();
       m_Emulator.Reset();
-      m_EmulatorThread.Start();
+      // Zustand vor dem Start setzen: der Worker prueft ihn als Schleifenbedingung und
+      // wuerde bei noch nicht gesetztem Zustand sofort wieder auslaufen.
       m_State = DebuggerState.RUNNING;
+      m_EmulatorThread.Start();
       return true;
     }
 
@@ -129,7 +142,14 @@ namespace RetroDevStudio
     public void DisconnectFromEmulator()
     {
       m_State = DebuggerState.NOT_CONNECTED;
-      m_EmulatorThread.Join();
+      m_EmulatorStopEvent.Set();
+      // Join nur, wenn der Thread je gestartet wurde und noch laeuft: Join auf einem
+      // nie gestarteten Thread wirft ThreadStateException (z. B. Dispose ohne Verbindung).
+      if ( ( m_EmulatorThread != null )
+      &&   ( m_EmulatorThread.IsAlive ) )
+      {
+        m_EmulatorThread.Join();
+      }
     }
 
 
