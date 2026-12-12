@@ -4005,6 +4005,15 @@ namespace RetroDevStudio.Documents
     {
       value += delta;
 
+      if ( ( insertAsHex )
+      &&   ( value < 0 ) )
+      {
+        // a negative value can not be represented as hexadecimal data value, ToString( "X2" ) would
+        // emit the full 16 digit two's complement of the long value
+        Core.Notification.MessageBox( "Value out of range", "Delta results in a negative value, which can not be written as hexadecimal data value" );
+        return;
+      }
+
       if ( insertAsHex )
       {
         token.Content = "$" + value.ToString( "X2" );
