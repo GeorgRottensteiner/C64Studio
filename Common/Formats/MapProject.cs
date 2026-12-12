@@ -445,7 +445,7 @@ namespace RetroDevStudio.Formats
         {
           for ( int y = 0; y < Map.Tiles.Height; ++y )          
           {
-            mapDataBuffer.SetU8At( x + y * Map.Tiles.Width, (byte)Map.Tiles[x, y] );
+            mapDataBuffer.SetU8At( x * Map.Tiles.Height + y, (byte)Map.Tiles[x, y] );
           }
         }
       }
