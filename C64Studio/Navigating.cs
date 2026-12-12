@@ -264,7 +264,7 @@ namespace RetroDevStudio
         Core.MainForm.RaiseApplicationEvent( new RetroDevStudio.Types.ApplicationEvent( RetroDevStudio.Types.ApplicationEvent.Type.SOLUTION_RENAMED )
         {
           OriginalValue = originalSolutionFilename,
-          UpdatedValue = renamedSolutionFullPath
+          UpdatedValue = NewSolutionPath
         } );
       }
       
