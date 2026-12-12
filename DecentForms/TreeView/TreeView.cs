@@ -1,8 +1,9 @@
-﻿using GR.Image;
+using GR.Image;
 using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
+using System.Text;
 using System.Windows.Forms;
 
 
@@ -1768,19 +1769,22 @@ namespace DecentForms
 
 
 
-    public void DumpNodes()
+    public string DumpNodes()
     {
+      var sb = new StringBuilder();
+      sb.AppendLine( $"Scroll Offsets {_ScrollBarH.Value}/{_ScrollBarH.Maximum} / {_ScrollBar.Value}/{_ScrollBar.Maximum}" );
       if ( Nodes.Count > 0 )
       {
         var node = Nodes[0];
         while ( node != null )
         {
           //Debug.Log( $"{node.Level} - {node.Text} - VI {node.VisualIndex} - PV {node.PreviousNode?.Text} - NX {node.NextNode?.Text} - PN {node._Parent?.Text} - OWN {node._Owner} - Nodes { node.Nodes._OwnerControl}" );
-          Debug.Log( $"{node.Level} - {node.Text} - OWN {node._Owner} - Nodes {node.Nodes._OwnerControl}" );
+          sb.AppendLine( $"{node.Level} - {node.Text} - OWN {node._Owner} - Nodes {node.Nodes._OwnerControl}" );
 
           node = GetNextNode( node );
         }
       }
+      return sb.ToString();
     }
 
 

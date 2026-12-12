@@ -1270,7 +1270,7 @@ namespace RetroDevStudio
 
       // restore previous active doc if it exists
       if ( ( previousActiveDoc != null )
-      &&   ( previousActiveDoc.BaseDoc != null ) )
+      && ( previousActiveDoc.BaseDoc != null ) )
       {
         previousActiveDoc.BaseDoc.Show();
       }
@@ -2005,8 +2005,8 @@ namespace RetroDevStudio
     bool CloseAllProjects()
     {
       if ( ( StudioCore.Navigating.Solution == null )
-      ||   ( ( !System.IO.Directory.Exists( GR.Path.GetDirectoryName( StudioCore.Navigating.Solution.Filename ) ) )
-      &&     ( StudioCore.Navigating.Solution.Filename.Length > 0 ) ) )
+      || ( ( !System.IO.Directory.Exists( GR.Path.GetDirectoryName( StudioCore.Navigating.Solution.Filename ) ) )
+      && ( StudioCore.Navigating.Solution.Filename.Length > 0 ) ) )
       {
         // we have no solution, or the solution was deleted externally
         return true;
@@ -3121,7 +3121,7 @@ namespace RetroDevStudio
     private void RemoveBreakpoint( Types.Breakpoint Breakpoint )
     {
       if ( ( AppState == Types.StudioState.NORMAL )
-      ||   ( AppState == Types.StudioState.DEBUGGING_BROKEN ) )
+      || ( AppState == Types.StudioState.DEBUGGING_BROKEN ) )
       {
         m_DebugBreakpoints.RemoveBreakpoint( Breakpoint );
         if ( StudioCore.Debugging.BreakPoints.ContainsKey( Breakpoint.DocumentFilename ) )
@@ -3197,10 +3197,10 @@ namespace RetroDevStudio
           break;
         case BaseDocument.DocEvent.Type.BREAKPOINT_REMOVED:
           if ( ( AppState == Types.StudioState.NORMAL )
-          ||   ( AppState == Types.StudioState.DEBUGGING_BROKEN ) )
+          || ( AppState == Types.StudioState.DEBUGGING_BROKEN ) )
           {
             if ( ( m_CurrentProject != null )
-            &&   ( m_CurrentProject.Settings.BreakPoints.ContainsKey( Event.Breakpoint.DocumentFilename ) ) )
+            && ( m_CurrentProject.Settings.BreakPoints.ContainsKey( Event.Breakpoint.DocumentFilename ) ) )
             {
               m_CurrentProject.Settings.BreakPoints[Event.Breakpoint.DocumentFilename].Remove( Event.Breakpoint );
             }
@@ -6553,7 +6553,7 @@ namespace RetroDevStudio
 
       Project  project;
       if ( ( StudioCore.Navigating.Solution != null )
-      &&   ( StudioCore.Navigating.Solution.FilenameUsed( Filename, out project ) ) )
+      && ( StudioCore.Navigating.Solution.FilenameUsed( Filename, out project ) ) )
       {
         // file is part of a project!
         StudioCore.Settings.UpdateInMRU( StudioCore.Settings.MRUFiles, Filename, this );
@@ -6563,7 +6563,7 @@ namespace RetroDevStudio
       // file already opened?
       var docInfo = StudioCore.Navigating.FindDocumentInfoByPath( Filename );
       if ( ( docInfo != null )
-      &&   ( docInfo.BaseDoc != null ) )
+      && ( docInfo.BaseDoc != null ) )
       {
         StudioCore.Settings.UpdateInMRU( StudioCore.Settings.MRUFiles, Filename, this );
         docInfo.BaseDoc.Show();
@@ -6586,7 +6586,7 @@ namespace RetroDevStudio
         openedDocument.ShowHint = DockState.Document;
       }
       else if ( ( extension == ".SPRITEPROJECT" )
-      ||        ( extension == ".SPR" ) )
+      || ( extension == ".SPR" ) )
       {
         openedDocument = new SpriteEditor( StudioCore );
         openedDocument.ShowHint = DockState.Document;
@@ -6597,7 +6597,7 @@ namespace RetroDevStudio
         openedDocument.ShowHint = DockState.Document;
       }
       else if ( ( extension == ".CHARSETPROJECT" )
-      ||        ( extension == ".CHR" ) )
+      || ( extension == ".CHR" ) )
       {
         openedDocument = new CharsetEditor( StudioCore );
         openedDocument.ShowHint = DockState.Document;
@@ -6608,15 +6608,15 @@ namespace RetroDevStudio
         openedDocument.ShowHint = DockState.Document;
       }
       else if ( ( extension == ".GRAPHICSCREEN" )
-      ||        ( extension == ".IFF" )
-      ||        ( extension == ".KOA" )
-      ||        ( extension == ".KLA" ) )
+      || ( extension == ".IFF" )
+      || ( extension == ".KOA" )
+      || ( extension == ".KLA" ) )
       {
         openedDocument = new GraphicScreenEditor( StudioCore );
         openedDocument.ShowHint = DockState.Document;
       }
       else if ( ( extension == ".BAS" )
-      ||        ( extension == ".B" ) )
+      || ( extension == ".B" ) )
       {
         openedDocument = new SourceBasicEx( StudioCore );
         openedDocument.ShowHint = DockState.Document;
@@ -6657,11 +6657,11 @@ namespace RetroDevStudio
         openedDocument.ShowHint = DockState.Document;
       }
       else if ( ( extension == ".TXT" )
-      ||        ( extension == ".CFG" )
-      ||        ( extension == ".BAT" )
-      ||        ( extension == ".PS1" )
-      ||        ( extension == ".HTML" )
-      ||        ( extension == ".HTM" ) )
+      || ( extension == ".CFG" )
+      || ( extension == ".BAT" )
+      || ( extension == ".PS1" )
+      || ( extension == ".HTML" )
+      || ( extension == ".HTM" ) )
       {
         openedDocument = new TextFile( StudioCore );
         openedDocument.ShowHint = DockState.Document;
@@ -8728,7 +8728,6 @@ namespace RetroDevStudio
     {
       AddNewDocumentOrElement( ProjectElement.ElementType.PATH_EDITOR, "New Path", m_CurrentProject, ( m_CurrentProject != null ) ? m_CurrentProject.Node : null );
     }
-
 
 
 

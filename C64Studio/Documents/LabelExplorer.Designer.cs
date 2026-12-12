@@ -1,4 +1,4 @@
-﻿namespace RetroDevStudio.Documents
+namespace RetroDevStudio.Documents
 {
   partial class LabelExplorer
   {
@@ -28,155 +28,146 @@
     /// </summary>
     private void InitializeComponent()
     {
-      this.components = new System.ComponentModel.Container();
+      components = new System.ComponentModel.Container();
       System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(LabelExplorer));
-      this.treeProject = new DecentForms.TreeView();
-      this.m_ImageListOutline = new System.Windows.Forms.ImageList(this.components);
-      this.toolStripOutline = new System.Windows.Forms.ToolStrip();
-      this.checkShowLocalLabels = new System.Windows.Forms.ToolStripButton();
-      this.checkShowShortCutLabels = new System.Windows.Forms.ToolStripButton();
-      this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
-      this.checkSortBySource = new System.Windows.Forms.ToolStripButton();
-      this.checkSortAlphabetically = new System.Windows.Forms.ToolStripButton();
-      this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-      this.editLabelExplorerFilter = new System.Windows.Forms.ToolStripTextBox();
-      this.checkSortByType = new System.Windows.Forms.ToolStripButton();
-      ((System.ComponentModel.ISupportInitialize)(this.m_FileWatcher)).BeginInit();
-      this.toolStripOutline.SuspendLayout();
-      this.SuspendLayout();
+      treeProject = new DecentForms.TreeView();
+      m_ImageListOutline = new System.Windows.Forms.ImageList( components );
+      toolStripOutline = new System.Windows.Forms.ToolStrip();
+      checkShowLocalLabels = new System.Windows.Forms.ToolStripButton();
+      checkShowShortCutLabels = new System.Windows.Forms.ToolStripButton();
+      toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+      checkSortBySource = new System.Windows.Forms.ToolStripButton();
+      checkSortAlphabetically = new System.Windows.Forms.ToolStripButton();
+      checkSortByType = new System.Windows.Forms.ToolStripButton();
+      toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
+      editLabelExplorerFilter = new System.Windows.Forms.ToolStripTextBox();
+      ( (System.ComponentModel.ISupportInitialize)m_FileWatcher ).BeginInit();
+      toolStripOutline.SuspendLayout();
+      SuspendLayout();
       // 
       // treeProject
       // 
-      this.treeProject.AllowDrag = false;
-      this.treeProject.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-      this.treeProject.BorderStyle = DecentForms.BorderStyle.FLAT;
-      this.treeProject.ImageList = this.m_ImageListOutline;
-      this.treeProject.LabelEdit = false;
-      this.treeProject.Location = new System.Drawing.Point(0, 28);
-      this.treeProject.Name = "treeProject";
-      this.treeProject.ScrollAlwaysVisible = false;
-      this.treeProject.SelectedNode = null;
-      this.treeProject.SelectionMode = DecentForms.SelectionMode.NONE;
-      this.treeProject.Size = new System.Drawing.Size(534, 364);
-      this.treeProject.TabIndex = 0;
-      this.treeProject.Text = "NoDblClkTreeView";
-      this.treeProject.AfterSelect += new DecentForms.TreeView.TreeViewEventHandler(this.treeProject_AfterSelect);
-      this.treeProject.NodeMouseDoubleClick += new DecentForms.TreeView.TreeNodeMouseClickEventHandler(this.treeProject_NodeMouseDoubleClick);
+      treeProject.AllowDrag = false;
+      treeProject.Anchor =    System.Windows.Forms.AnchorStyles.Top  |  System.Windows.Forms.AnchorStyles.Bottom   |  System.Windows.Forms.AnchorStyles.Left   |  System.Windows.Forms.AnchorStyles.Right ;
+      treeProject.BorderStyle = DecentForms.BorderStyle.FLAT;
+      treeProject.DisplayAntiAliased = true;
+      treeProject.ImageList = m_ImageListOutline;
+      treeProject.LabelEdit = false;
+      treeProject.Location = new System.Drawing.Point( 0, 28 );
+      treeProject.Name = "treeProject";
+      treeProject.ScrollAlwaysVisible = false;
+      treeProject.SelectionMode = DecentForms.SelectionMode.NONE;
+      treeProject.Size = new System.Drawing.Size( 534, 364 );
+      treeProject.TabIndex = 0;
+      treeProject.Text = "NoDblClkTreeView";
+      treeProject.AfterSelect +=  treeProject_AfterSelect ;
+      treeProject.NodeMouseDoubleClick +=  treeProject_NodeMouseDoubleClick ;
+      treeProject.KeyDown +=  treeProject_KeyDown ;
       // 
       // m_ImageListOutline
       // 
-      this.m_ImageListOutline.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("m_ImageListOutline.ImageStream")));
-      this.m_ImageListOutline.TransparentColor = System.Drawing.Color.Transparent;
-      this.m_ImageListOutline.Images.SetKeyName(0, "outline-zone.ico");
-      this.m_ImageListOutline.Images.SetKeyName(1, "outline-label.ico");
-      this.m_ImageListOutline.Images.SetKeyName(2, "outline-constant.ico");
-      this.m_ImageListOutline.Images.SetKeyName(3, "outline-preprocessor-constant.ico");
+      m_ImageListOutline.ColorDepth = System.Windows.Forms.ColorDepth.Depth8Bit;
+      m_ImageListOutline.ImageStream = (System.Windows.Forms.ImageListStreamer)resources.GetObject( "m_ImageListOutline.ImageStream" );
+      m_ImageListOutline.TransparentColor = System.Drawing.Color.Transparent;
+      m_ImageListOutline.Images.SetKeyName( 0, "outline-zone.ico" );
+      m_ImageListOutline.Images.SetKeyName( 1, "outline-label.ico" );
+      m_ImageListOutline.Images.SetKeyName( 2, "outline-constant.ico" );
+      m_ImageListOutline.Images.SetKeyName( 3, "outline-preprocessor-constant.ico" );
       // 
       // toolStripOutline
       // 
-      this.toolStripOutline.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.checkShowLocalLabels,
-            this.checkShowShortCutLabels,
-            this.toolStripSeparator1,
-            this.checkSortBySource,
-            this.checkSortAlphabetically,
-            this.checkSortByType,
-            this.toolStripSeparator2,
-            this.editLabelExplorerFilter});
-      this.toolStripOutline.Location = new System.Drawing.Point(0, 0);
-      this.toolStripOutline.Name = "toolStripOutline";
-      this.toolStripOutline.Size = new System.Drawing.Size(534, 25);
-      this.toolStripOutline.TabIndex = 1;
-      this.toolStripOutline.Text = "toolStrip1";
+      toolStripOutline.Items.AddRange( new System.Windows.Forms.ToolStripItem[] { checkShowLocalLabels, checkShowShortCutLabels, toolStripSeparator1, checkSortBySource, checkSortAlphabetically, checkSortByType, toolStripSeparator2, editLabelExplorerFilter } );
+      toolStripOutline.Location = new System.Drawing.Point( 0, 0 );
+      toolStripOutline.Name = "toolStripOutline";
+      toolStripOutline.Size = new System.Drawing.Size( 534, 25 );
+      toolStripOutline.TabIndex = 1;
+      toolStripOutline.Text = "toolStrip1";
       // 
       // checkShowLocalLabels
       // 
-      this.checkShowLocalLabels.CheckOnClick = true;
-      this.checkShowLocalLabels.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-      this.checkShowLocalLabels.Image = ((System.Drawing.Image)(resources.GetObject("checkShowLocalLabels.Image")));
-      this.checkShowLocalLabels.ImageTransparentColor = System.Drawing.Color.Magenta;
-      this.checkShowLocalLabels.Name = "checkShowLocalLabels";
-      this.checkShowLocalLabels.Size = new System.Drawing.Size(23, 22);
-      this.checkShowLocalLabels.Text = "show/hide local labels";
-      this.checkShowLocalLabels.Click += new System.EventHandler(this.checkShowLocalLabels_Click);
+      checkShowLocalLabels.CheckOnClick = true;
+      checkShowLocalLabels.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+      checkShowLocalLabels.Image = (System.Drawing.Image)resources.GetObject( "checkShowLocalLabels.Image" );
+      checkShowLocalLabels.ImageTransparentColor = System.Drawing.Color.Magenta;
+      checkShowLocalLabels.Name = "checkShowLocalLabels";
+      checkShowLocalLabels.Size = new System.Drawing.Size( 23, 22 );
+      checkShowLocalLabels.Text = "show/hide local labels";
+      checkShowLocalLabels.Click +=  checkShowLocalLabels_Click ;
       // 
       // checkShowShortCutLabels
       // 
-      this.checkShowShortCutLabels.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-      this.checkShowShortCutLabels.Image = ((System.Drawing.Image)(resources.GetObject("checkShowShortCutLabels.Image")));
-      this.checkShowShortCutLabels.ImageTransparentColor = System.Drawing.Color.Magenta;
-      this.checkShowShortCutLabels.Name = "checkShowShortCutLabels";
-      this.checkShowShortCutLabels.Size = new System.Drawing.Size(23, 22);
-      this.checkShowShortCutLabels.Text = "show/hide short cut labels";
-      this.checkShowShortCutLabels.Click += new System.EventHandler(this.checkShowShortCutLabels_Click);
+      checkShowShortCutLabels.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+      checkShowShortCutLabels.Image = (System.Drawing.Image)resources.GetObject( "checkShowShortCutLabels.Image" );
+      checkShowShortCutLabels.ImageTransparentColor = System.Drawing.Color.Magenta;
+      checkShowShortCutLabels.Name = "checkShowShortCutLabels";
+      checkShowShortCutLabels.Size = new System.Drawing.Size( 23, 22 );
+      checkShowShortCutLabels.Text = "show/hide short cut labels";
+      checkShowShortCutLabels.Click +=  checkShowShortCutLabels_Click ;
       // 
       // toolStripSeparator1
       // 
-      this.toolStripSeparator1.Name = "toolStripSeparator1";
-      this.toolStripSeparator1.Size = new System.Drawing.Size(6, 25);
+      toolStripSeparator1.Name = "toolStripSeparator1";
+      toolStripSeparator1.Size = new System.Drawing.Size( 6, 25 );
       // 
       // checkSortBySource
       // 
-      this.checkSortBySource.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-      this.checkSortBySource.Enabled = false;
-      this.checkSortBySource.Image = ((System.Drawing.Image)(resources.GetObject("checkSortBySource.Image")));
-      this.checkSortBySource.ImageTransparentColor = System.Drawing.Color.Magenta;
-      this.checkSortBySource.Name = "checkSortBySource";
-      this.checkSortBySource.Size = new System.Drawing.Size(23, 22);
-      this.checkSortBySource.Text = "Sort by Source";
-      this.checkSortBySource.Click += new System.EventHandler(this.checkSortBySource_Click);
+      checkSortBySource.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+      checkSortBySource.Enabled = false;
+      checkSortBySource.Image = (System.Drawing.Image)resources.GetObject( "checkSortBySource.Image" );
+      checkSortBySource.ImageTransparentColor = System.Drawing.Color.Magenta;
+      checkSortBySource.Name = "checkSortBySource";
+      checkSortBySource.Size = new System.Drawing.Size( 23, 22 );
+      checkSortBySource.Text = "Sort by Source";
+      checkSortBySource.Click +=  checkSortBySource_Click ;
       // 
       // checkSortAlphabetically
       // 
-      this.checkSortAlphabetically.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-      this.checkSortAlphabetically.Image = ((System.Drawing.Image)(resources.GetObject("checkSortAlphabetically.Image")));
-      this.checkSortAlphabetically.ImageTransparentColor = System.Drawing.Color.Magenta;
-      this.checkSortAlphabetically.Name = "checkSortAlphabetically";
-      this.checkSortAlphabetically.Size = new System.Drawing.Size(23, 22);
-      this.checkSortAlphabetically.Text = "Sort alphabetically";
-      this.checkSortAlphabetically.Click += new System.EventHandler(this.checkSortAlphabetically_Click);
-      // 
-      // toolStripSeparator2
-      // 
-      this.toolStripSeparator2.Name = "toolStripSeparator2";
-      this.toolStripSeparator2.Size = new System.Drawing.Size(6, 25);
-      // 
-      // editLabelExplorerFilter
-      // 
-      this.editLabelExplorerFilter.AutoSize = false;
-      this.editLabelExplorerFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-      this.editLabelExplorerFilter.Font = new System.Drawing.Font("Segoe UI", 9F);
-      this.editLabelExplorerFilter.Name = "editLabelExplorerFilter";
-      this.editLabelExplorerFilter.Size = new System.Drawing.Size(200, 23);
-      this.editLabelExplorerFilter.ToolTipText = "Label Filter";
-      this.editLabelExplorerFilter.TextChanged += new System.EventHandler(this.editLabelExplorerFilter_TextChanged);
+      checkSortAlphabetically.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+      checkSortAlphabetically.Image = (System.Drawing.Image)resources.GetObject( "checkSortAlphabetically.Image" );
+      checkSortAlphabetically.ImageTransparentColor = System.Drawing.Color.Magenta;
+      checkSortAlphabetically.Name = "checkSortAlphabetically";
+      checkSortAlphabetically.Size = new System.Drawing.Size( 23, 22 );
+      checkSortAlphabetically.Text = "Sort alphabetically";
+      checkSortAlphabetically.Click +=  checkSortAlphabetically_Click ;
       // 
       // checkSortByType
       // 
-      this.checkSortByType.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-      this.checkSortByType.Enabled = false;
-      this.checkSortByType.Image = ((System.Drawing.Image)(resources.GetObject("checkSortByType.Image")));
-      this.checkSortByType.ImageTransparentColor = System.Drawing.Color.Magenta;
-      this.checkSortByType.Name = "checkSortByType";
-      this.checkSortByType.Size = new System.Drawing.Size(23, 22);
-      this.checkSortByType.Text = "Sort by type";
-      this.checkSortByType.Click += new System.EventHandler(this.checkSortByType_Click);
+      checkSortByType.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+      checkSortByType.Enabled = false;
+      checkSortByType.Image = (System.Drawing.Image)resources.GetObject( "checkSortByType.Image" );
+      checkSortByType.ImageTransparentColor = System.Drawing.Color.Magenta;
+      checkSortByType.Name = "checkSortByType";
+      checkSortByType.Size = new System.Drawing.Size( 23, 22 );
+      checkSortByType.Text = "Sort by type";
+      checkSortByType.Click +=  checkSortByType_Click ;
+      // 
+      // toolStripSeparator2
+      // 
+      toolStripSeparator2.Name = "toolStripSeparator2";
+      toolStripSeparator2.Size = new System.Drawing.Size( 6, 25 );
+      // 
+      // editLabelExplorerFilter
+      // 
+      editLabelExplorerFilter.AutoSize = false;
+      editLabelExplorerFilter.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+      editLabelExplorerFilter.Name = "editLabelExplorerFilter";
+      editLabelExplorerFilter.Size = new System.Drawing.Size( 200, 23 );
+      editLabelExplorerFilter.ToolTipText = "Label Filter";
+      editLabelExplorerFilter.TextChanged +=  editLabelExplorerFilter_TextChanged ;
       // 
       // LabelExplorer
       // 
-      this.ClientSize = new System.Drawing.Size(534, 390);
-      this.Controls.Add(this.toolStripOutline);
-      this.Controls.Add(this.treeProject);
-      this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-      this.Name = "LabelExplorer";
-      this.Text = "Label Explorer";
-      ((System.ComponentModel.ISupportInitialize)(this.m_FileWatcher)).EndInit();
-      this.toolStripOutline.ResumeLayout(false);
-      this.toolStripOutline.PerformLayout();
-      this.ResumeLayout(false);
-      this.PerformLayout();
+      ClientSize = new System.Drawing.Size( 534, 390 );
+      Controls.Add( toolStripOutline );
+      Controls.Add( treeProject );
+      Icon = (System.Drawing.Icon)resources.GetObject( "$this.Icon" );
+      Name = "LabelExplorer";
+      Text = "Label Explorer";
+      ( (System.ComponentModel.ISupportInitialize)m_FileWatcher ).EndInit();
+      toolStripOutline.ResumeLayout( false );
+      toolStripOutline.PerformLayout();
+      ResumeLayout( false );
+      PerformLayout();
 
     }
 
