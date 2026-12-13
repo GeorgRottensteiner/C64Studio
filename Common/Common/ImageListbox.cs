@@ -1,3 +1,4 @@
+using RetroDevStudio.Types;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -1057,7 +1058,10 @@ namespace GR.Forms
 
       if ( m_ItemUnderMouse != -1 )
       {
-        e.Graphics.FillRectangle( hottrackBrush, ItemRect( m_ItemUnderMouse ) );
+        using ( var hottrackBrush2 = new SolidBrush( GR.Color.Helper.FromARGB( 0x80000000 | ( HottrackColor & 0x00ffffff ) ) ) )
+        {
+          e.Graphics.FillRectangle( hottrackBrush2, ItemRect( m_ItemUnderMouse ) );
+        }
       }
 
       itemIndex = m_Offset * m_ItemsPerLine;
@@ -1078,7 +1082,7 @@ namespace GR.Forms
 
         if ( Items[itemIndex].Highlighted )
         {
-          using ( System.Drawing.SolidBrush highlightColorBrush = new System.Drawing.SolidBrush( GR.Color.Helper.FromARGB( m_HighlightColors[Items[itemIndex].HighlightGroup % m_HighlightColors.Count] ) ) )
+          using ( var highlightColorBrush = new System.Drawing.SolidBrush( GR.Color.Helper.FromARGB( m_HighlightColors[Items[itemIndex].HighlightGroup % m_HighlightColors.Count] ) ) )
           {
             e.Graphics.FillRectangle( highlightColorBrush, itemRect );
           }

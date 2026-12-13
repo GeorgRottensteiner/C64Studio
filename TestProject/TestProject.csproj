@@ -71,6 +71,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\TestMediaTool\TestMediaTool.csproj" />
     <ProjectReference Include="..\Tiny64Emu\Tiny64Emu.csproj" />
   </ItemGroup>
   <Choose>
