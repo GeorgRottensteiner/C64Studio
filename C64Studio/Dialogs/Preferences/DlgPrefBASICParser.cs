@@ -72,7 +72,7 @@ namespace RetroDevStudio.Dialogs.Preferences
         {
           Core.Settings.BASICStripSpaces = IsSettingTrue( xmlKey.Content );
         }
-        else if ( xmlKey.Type == "StripREM " )
+        else if ( xmlKey.Type == "StripREM" )
         {
           Core.Settings.BASICStripREM = IsSettingTrue( xmlKey.Content );
         }
