@@ -24,7 +24,15 @@ namespace RetroDevStudio
       InitializeComponent();
 
       labelFilename.Text = Element.Filename;
-      labelFilePath.Text = Element.DocumentInfo.Project.FullPath( Element.Filename );
+      if ( ( Element.DocumentInfo != null )
+      &&   ( Element.DocumentInfo.Project != null ) )
+      {
+        labelFilePath.Text = Element.DocumentInfo.Project.FullPath( Element.Filename );
+      }
+      else
+      {
+        labelFilePath.Text = Element.Filename;
+      }
     }
 
   }
