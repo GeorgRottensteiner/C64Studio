@@ -2511,6 +2511,12 @@ namespace RetroDevStudio.Documents
 
     private void listLayers_ItemRemoved( object sender, ArrangedItemEntry Item )
     {
+      int   removedLayerIndex = m_SpriteProject.SpriteLayers.IndexOf( (Formats.SpriteProject.Layer)Item.Tag );
+      if ( removedLayerIndex >= 0 )
+      {
+        DocumentInfo.UndoManager.AddUndoTask( new Undo.UndoSpritesetRemoveLayer( this, m_SpriteProject, removedLayerIndex ) );
+      }
+
       m_SpriteProject.SpriteLayers.Clear();
       foreach ( ArrangedItemEntry item in listLayers.Items )
       {
