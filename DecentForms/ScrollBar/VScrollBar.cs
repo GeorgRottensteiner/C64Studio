@@ -133,6 +133,12 @@ namespace DecentForms
           if ( _SliderPushed )
           {
             // we're capturing
+            int   trackHeight = ClientSize.Height - 2 * _ButtonHeight - _SliderHeight;
+            if ( trackHeight <= 0 )
+            {
+              // no room for a drag track (layout too small) - do not divide by zero
+              break;
+            }
             int   newSliderPos = Event.MouseY - _ButtonHeight - _SliderDragOffset;
             if ( newSliderPos < 0 )
             {
@@ -144,7 +150,7 @@ namespace DecentForms
             }
             bool sliderPosChanged = _SliderDragPos != newSliderPos;
             _SliderDragPos = newSliderPos;
-            int   newScrollPos = ( newSliderPos * ( Maximum - Minimum ) ) / ( ClientSize.Height - 2 * _ButtonHeight - _SliderHeight );
+            int   newScrollPos = ( newSliderPos * ( Maximum - Minimum ) ) / trackHeight;
             if ( newScrollPos < Minimum )
             {
               newScrollPos = Minimum;
