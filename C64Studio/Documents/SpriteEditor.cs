@@ -951,16 +951,19 @@ namespace RetroDevStudio.Documents
       }
       listLayers.UpdateUI();
 
-      int   spriteIndex = 0;
-      foreach ( var sprite in m_CurrentLayer.Sprites )
+      if ( m_CurrentLayer != null )
       {
-        ArrangedItemEntry item = new ArrangedItemEntry();
+        int   spriteIndex = 0;
+        foreach ( var sprite in m_CurrentLayer.Sprites )
+        {
+          ArrangedItemEntry item = new ArrangedItemEntry();
 
-        item.Text = sprite.Index.ToString() + ", " + sprite.X.ToString() + ", " + sprite.Y.ToString();
-        item.Tag = sprite;
-        listLayerSprites.Items.Add( item );
+          item.Text = sprite.Index.ToString() + ", " + sprite.X.ToString() + ", " + sprite.Y.ToString();
+          item.Tag = sprite;
+          listLayerSprites.Items.Add( item );
 
-        ++spriteIndex;
+          ++spriteIndex;
+        }
       }
     }
 
