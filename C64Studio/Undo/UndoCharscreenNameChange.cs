@@ -16,6 +16,9 @@ namespace RetroDevStudio.Undo
 
     public UndoCharscreenNameChange( CharsetScreenProject project, CharsetScreenEditor editor, int screenIndex )
     {
+      Project = project;
+      Editor = editor;
+      ScreenIndex = screenIndex;
       OldName = project.Screens[screenIndex].Name;
     }
 
