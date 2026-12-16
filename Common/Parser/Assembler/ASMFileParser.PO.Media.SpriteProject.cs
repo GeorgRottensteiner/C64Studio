@@ -66,6 +66,12 @@ namespace RetroDevStudio.Parser
           return false;
         }
 
+        if ( spriteProject.Colors.Palettes.Count == 0 )
+        {
+          AddError( lineIndex, Types.ErrorCode.E2001_FILE_READ_ERROR, "Sprite project file " + subFilename + " contains no palettes" );
+          return false;
+        }
+
         int totalNumColors = spriteProject.Colors.Palettes.Count * spriteProject.Colors.Palettes[0].ColorValues.Length;
         int startIndex = 0;
         int numColors = totalNumColors;
