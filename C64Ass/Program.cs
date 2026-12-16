@@ -22,7 +22,10 @@ namespace C64Ass
       {
         return 1;
       }
-      config.Assembler = RetroDevStudio.Types.AssemblerType.C64_STUDIO;
+      if ( config.Assembler == RetroDevStudio.Types.AssemblerType.AUTO )
+      {
+        config.Assembler = RetroDevStudio.Types.AssemblerType.C64_STUDIO;
+      }
 
       var parser = new ASMFileParser();
 
