@@ -17,6 +17,95 @@ Additionally to this C64 Studio comes with a charset, sprite and media editor.
 Version history:
 ================
 
+16.12.2026 - 8.6:         Fix: C64Ass/Program.cs: Main behält die -A/-ASSEMBLER-Auswahl
+                          Fix: In selection shown as frame setting use transparent color in ImageListBox for mouse over
+                          Fix: DlgPrefBASICParser: StripREM-Schlüssel beim Import angeglichen
+                          Fix: Navigating.cs: RenameSolution meldet nun den echten Dateipfad
+                          Fix: Tiny64Debugger: Emulator-Thread beim Wiederverbinden neu erzeugen
+                          Fix: CharsetEditor.ImportFromData: Zielindex und Quelloffset korrekt
+                          Upd: Update vulnerable packages 
+                          Add: resilience to Label Explorer and Outline (could get stuck in Update mode and not show nodes anymore)
+                          Fix: Util.ToBASICData: Umbruch erzwingt ein Byte je DATA-Zeile
+                          Add: assembler (some) Z80 illegal opcodes
+                          WIP: Replace MeasureListBox with DecentForms
+                          Fix: issue #244 (!src include of library paths with sub folders with once or again failed)
+                          Fix: Disable executable bit for C64Ass Linux (as it broke the .tar.gz file in some cases)
+                          Fix: "file not found" in build event for Linux build of C64Ass
+                          Fix: Charscreen editor, fill/position on high DPI
+                          Fix: Tab offset for tab char display on non-tab length tabs
+                          Add: Option to display Tab characters visually
+                          Add: Charscreen screen zoom dragging
+                          Add: Charscreen editor - zooming
+                          Fix: UndoMapTileRemove.Apply stellt gelöschte Zellverweise her
+                          Fix: PaletteManager.PaletteFromType: TED-Palette statt C64-Fallback
+                          Fix: D71: Side-B-BAM-Grenze in AllocSector/FreeSector korrigiert
+                          Fix: BinaryReader: Laengenfeld in 64 Bit gegen Stromrest pruefen
+                          Upd: Debug watch enhancements
+                          Fix: CharsetScreenEditor: SetScreenSize baut Chars fuer neue Screens
+                          Fix: DisassemblyProject.ReadFromBuffer: Datentabellen zurücksetzen
+                          Fix: POIncludeMediaValueTableProject schneidet ab startIndex aus
+                          Fix: DlgPrefBASICEditor: Import liest Fontstil als "Style" wie Export
+                          Fix: BookmarkItemComparer.Compare ordnet die Kommentarspalte
+                          Fix: UndoMapCharsetChange.Apply setzt ExportNumCharacters zurück
+                          Fix: MainForm: Konfigurationsauswahl schreibt Settings.CurrentConfig
+                          Fix: PropBuildEventBuildChain: Kind-Handler behalten Config bei Clear
+                          Fix: HDPI issues with charscreen and char editor
+                          Fix: ImportCharsetFromDefault: Lowercase-Konstante im X16-Zweig
+                          Fix: PETSCII-Viewer: Schleifengrenze in PaintHexData inklusiv
+                          Fix: Fehlende Definition string nextValue  ergänzt.
+                          Fix: ExportCharsetAsImageFile: Bitmap in HandleExport freigeben
+                          Fix: DefaultIcon-Pfad für .s64-Solution-Dateityp korrekt bilden. Icon-Pfad einmalig per GR.Path.Append aus Application.StartupPath und Icons\retrodevstudio.ico zusammensetzen, in beiden Registry-Schreibwegen verwenden und nur bei vorhandener Datei mit Index ,0 schreiben.
+                          Fix: Common/Types/Util.cs: In ToBASICHexData wird der Byte-Wert jetzt in jedem Schleifendurchlauf aus dem aktuellen dataPos gebildet. Der Umbruch prüft numBytesInLine + nextValue.Length > WrapCharCount vor dem Anhängen; das erste Byte einer Zeile bleibt immer erhalten.
+                          Upd: Only actually write .s64/.c64 files if there are changes 
+                          Add: Smaller fixes for BASIC to Hex DATA
+                          Fix: Der NES-Zeichenfarben-Picker berechnet den Palettenzeilenindex nun in einer lokalen Variablen und prüft vor jedem Zugriff die Grenzen von PaletteIndexMapping. Ungültige Zeilenindizes fallen auf die Standardzeilen 0 bis 3 zurück, sodass der Konstruktor nicht mehr mit einer Index-Ausnahme abbricht.
+                          Fix: PRG.Compile gibt den Nutzdatenpuffer jetzt unverändert als Kopie zurück, wenn er bereits die Ladeadresse trägt (Data.Length >= 2); AppendU16 steht nur noch im Adress-Zweig. WriteFile spiegelt LoadAddress aus den ersten zwei Bytes, damit beide Füllwege dasselbe Abbild liefern.
+                          Fix: ListControlSelectedItemCollection.Clear() entnimmt die Einträge jetzt über einen Snapshot: Die Schleife setzt Selected = false auf der Kopie, danach leert _Items.Clear() die Liste bedingungslos, so endet die Endlosschleife in jedem Zustand.
+                          Fix: Der Palette-Setter von ColorSettings schreibt nicht mehr ungeprueft in die Palettenliste: Bei leerer Liste kehrt er ohne Schreibzugriff zurueck, sonst klemmt er ActivePalette auf 0..Count-1. Der Palettes-Setter kappt ActivePalette beidseitig und setzt bei leerer Liste 0 statt -1.
+                          Fix: In C64Studio/Compiling.cs verglich NeedsRebuild im Block über die externen Abhängigkeiten die Änderungszeit der Quelldatei mit TimeStampOfTargetFile, das dort nie befüllt wird. Der Vergleich nutzt jetzt TimeStampOfSourceFile, wie die gleichartigen Prüfungen derselben Methode.
+                          Fix: In C64Ass/ArgumentEvaluator.cs fragt CheckParams die Langoptionen jetzt mit den tatsächlich registrierten Namen ab: -OUTFILE, -LABELDUMP und -LIBRARY. Zuvor fehlte der führende Bindestrich, weshalb --OUTFILE, --LABELDUMP und --LIBRARY still ignoriert wurden.
+                          Fix: Entfernt in C64Studio/Converter/GIFEncoder.cs den unbedingten Debug-Dump aus AddFrame: Jeder Frame wurde zusätzlich als frame1.gif beziehungsweise frame2.gif relativ ins Arbeitsverzeichnis geschrieben. Der Frame wird nun ausschließlich über den lokalen MemoryStream kodiert; kein Dateizugriff im Kodierpfad mehr.
+                          Fix: Im MOUSE_DOWN-Zweig von OnControlEvent in DecentForms/ListControl/ListControl.cs schützt ein Guard aus _MouseOverItem != -1 und _MouseOverItem < Items.Count die beiden Zugriffe auf Items[_MouseOverItem] in den Strg-Zweigen; ein Klick nach MOUSE_LEAVE wirft dort keine Ausnahme mehr.
+                          Fix: Der Setter DiskID in CommodoreDisk.cs schreibt nur noch die beiden ID-Bytes auf 0xA2/0xA3 und füllt bei zu kurzer Quelle mit 0xA0 auf; der zweite CopyTo auf 0xA5 entfällt, so daß der von CreateBAM gesetzte DOS-Typ '2A' unberührt bleibt.
+                          Fix: ExportCharscreenAsBASICData.cs: HandleExport begrenzt in Zeile 77 jetzt lineOffset = 10; statt startLine = 10;, sodass jeder Validierungsblock seine eigene Variable korrigiert und ein ungültiger Zeilen-Offset nicht mehr ungeprüft an Util.ToBASICData/ToBASICHexData weitergereicht wird.
+                          Fix: Clear() in GridListSelectedItemCollection iteriert jetzt über einen Snapshot der Auswahlliste, deselektiert jedes Element und leert _Items abschließend; damit endet die Methode bei Einträgen ohne gesetztes Selected-Merkmal und räumt die Liste vollständig.
+                          Upd: Charset painting palette, fix TED MC mode
+                          Fix: CPCDSK.Load prüft die Seitenzahl aus dem Dateikopf jetzt auf 1 bis 2, bevor sie als Index in _Tracks dient, und weist einen Trackkopf ab, der nicht mehr vollständig in die Datei paßt. Beide Wächter setzen _LastError und liefern false, statt aus dem Feld zu greifen.
+                          Fix: Die vier Placeholder-Zeichenmethoden in ProjectExplorer.cs holen ihren Graphics-Kontext jetzt in einem using-Block und geben ihn am Blockende frei; auch der Zeichenstift liegt in einem using. In DrawAddToFolderPlaceholder steht Refresh() nun vor der Aufnahme des Kontexts.
+                          Fix: BASIC: crash when inserting a line at the top of the document - LineInserted used index -1 for m_LineInfos.Insert, now clamped to 0
+                          Fix: BASIC: CBM-M and CBM-N were swapped (again??)
+                          Fix invalid color and list item index handling
+                          Fix category sorting for charsets over 256 characters
+                          Fix ByteBuffer.Append byte[] grow path using capacity instead of used bytes
+                          Fix: BaseDocument FileSystemWatcher duplicate Changed subscription and disposed watcher reuse
+                          Fix palette serialization offset
+                          Fix: DetermineListIndex returned byte, so IndexOf(-1) was cast to 255 instead of signalling "not found".
+                          Fix: ArgumentOutOfRangeException beim Opcodes-Matching mit leerem Kapselungs-Operanden (68K: addq.b #,d0 / adda.w #,a0). Count-Guard für Prefix+Suffix-Gruppen. Domino tuo bonus servus fuisti.
+                          Fix: FormRenameDisk - DiskID trailing space trim used DiskName length instead of DiskID length, so trailing spaces were never removed from the disk ID
+                          Add: selection display option for imagelistbox
+                          Fix: Debug Watches, auto-refresh was called twice with old VICE interface,resulting in red highlight vanishing
+                          Add: Feature Request #197, highlighting the changed bytes in the Debug Watch window Fix: Also, highlighting changed bytes was broken for pure RAM view
+                          Fix: Color highlighting of changed values in memory views was broken
+                          Fix: Sprite Editor right click painting of BG color
+                          Add: Sprite Editor - Color palette, color selection
+                          Fix: CommanderX16 palette offset for 256 color sprites affects all colors, not only 0 to 15
+                          Fix: Right side of sprite editor now scaled properly in high DPI settings
+                          WIP: Sprite Editor - Layer Preview
+                          Fix: Charscreen editor, export as BASIC code was missing ; after last big change WIP: Sprite Editor - Preview as overlay mostly working
+                          WIP: Sprite Editor: layering Fix: .c import for PETSCII Wizard
+                          Add: SpriteEditor Import: Specifiy start index
+                          Fix: Die Popup-Höhe wurde zur Positionsberechnung gelesen, bevor die ClientSize festgelegt war.
+                          Fix: HandleMouseOnColorChooser prueft nur die X-Achse; Ziehen mit gedrueckter Taste ausserhalb der Flaec…
+                          Fix: parameterloser Konstruktor ließ das öffentliche Feld Colors null, PaletteChanged dereferenziert es
+                          Fix: Play() griff ohne Null-Prüfung auf _currentSFXPlayer zu und warf eine NullReferenceException, wenn…
+                          Fix issue #191: Self duplicating breakpoint, which got added twice after a restarted debug session
+                          Add: Charscreen import for .c files now handles missing border/bg bytes (PETSCII Wizard!) gracefully
+                          Add: Assembler showing no libpath given if !source <> include failed
+                          Fix: Revert debug message for advancing frame for Denise (forgot to remove test code)
+                          Fix issue #190 (: separator used inside macros (e.g. after a label) led to sync loss of line to addres
+
+
+
 19.09.2026 - 8.5:         Add: Remote debugging for Denise and VICE now parses the arguments for the correct IP/port
                           Add: Path Editor now final, activated sample project
                           Fix: Scaaaaaling
