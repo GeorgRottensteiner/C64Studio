@@ -685,6 +685,7 @@ namespace RetroDevStudio.Tasks
             {
               Core.AddToOutput( "Could not find project \"" + dependency.Project + "\" for dependency \"" + dependency.Filename + "\" for \"" + Doc.DocumentFilename + "\"" + System.Environment.NewLine );
               Core.Notification.BuildFailure();
+              return false;
             }
 
             ProjectElement elementDependency = project.GetElementByFilename( dependency.Filename );
