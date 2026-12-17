@@ -381,6 +381,7 @@ namespace RetroDevStudio.Formats
               if ( filename.ToAsciiString() == parts[partPos] )
               {
                 curDirectoryBlock = (int)hashEntry;
+                blockOffset = BLOCK_SIZE * curDirectoryBlock;
                 foundDirEntry = true;
                 break;
               }
@@ -405,11 +406,16 @@ namespace RetroDevStudio.Formats
             // follow hash chain
             hashEntry = _DiskImage.UInt32NetworkOrderAt( (int)( hashEntry * BLOCK_SIZE + BLOCK_SIZE - 16 ) );
           }
+          if ( foundDirEntry )
+          {
+            break;
+          }
         }
         if ( !foundDirEntry )
         {
           return -1;
         }
+        ++partPos;
       }
       return -1;
     }
