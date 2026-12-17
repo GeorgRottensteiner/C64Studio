@@ -168,10 +168,17 @@ namespace RetroDevStudio.Parser
         }
       }
 
+      int remainingTokenCount = lineTokenInfos.Count - numTokensInFirstParam - 2;
+      if ( remainingTokenCount <= 0 )
+      {
+        AddError( LineIndex, ErrorCode.E1000_SYNTAX_ERROR, "Missing text parameter for !scrxor, expected <xor value>,<text>" );
+        return ParseLineResult.ERROR_ABORT;
+      }
+
       info.NumBytes               = numBytes;
       info.Line                   = parseLine;
       info.LineCodeMapping        = TextMapping;
-      info.NeededParsedExpression = lineTokenInfos.GetRange( numTokensInFirstParam + 1 + 1, lineTokenInfos.Count - numTokensInFirstParam - 1 - 1 );
+      info.NeededParsedExpression = lineTokenInfos.GetRange( numTokensInFirstParam + 2, remainingTokenCount );
       lineSizeInBytes             = info.NumBytes;
 
       return ParseLineResult.OK;
