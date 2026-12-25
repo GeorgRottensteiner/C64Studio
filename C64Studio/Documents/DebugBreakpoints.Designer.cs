@@ -29,254 +29,270 @@
     private void InitializeComponent()
     {
       System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(DebugBreakpoints));
-      this.listBreakpoints = new DecentForms.ListControl();
-      this.columnHeader1 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-      this.columnHeader4 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-      this.columnHeader5 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-      this.columnHeader6 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-      this.columnHeader3 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-      this.columnHeader2 = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
-      this.btnDeleteBreakpoint = new DecentForms.Button();
-      this.groupBreakpointData = new System.Windows.Forms.GroupBox();
-      this.comboSymbols = new System.Windows.Forms.ComboBox();
-      this.checkTriggerStore = new System.Windows.Forms.CheckBox();
-      this.checkTriggerLoad = new System.Windows.Forms.CheckBox();
-      this.checkTriggerExec = new System.Windows.Forms.CheckBox();
-      this.editTriggerConditions = new System.Windows.Forms.TextBox();
-      this.label3 = new System.Windows.Forms.Label();
-      this.label2 = new System.Windows.Forms.Label();
-      this.editBPAddress = new System.Windows.Forms.TextBox();
-      this.label1 = new System.Windows.Forms.Label();
-      this.btnDeleteAll = new DecentForms.Button();
-      this.btnApplyChanges = new DecentForms.Button();
-      this.btnAddBreakpoint = new DecentForms.Button();
-      ((System.ComponentModel.ISupportInitialize)(this.m_FileWatcher)).BeginInit();
-      this.groupBreakpointData.SuspendLayout();
-      this.SuspendLayout();
+      listBreakpoints = new DecentForms.ListControl();
+      columnHeader1 = new System.Windows.Forms.ColumnHeader();
+      columnHeader4 = new System.Windows.Forms.ColumnHeader();
+      columnHeader5 = new System.Windows.Forms.ColumnHeader();
+      columnHeader6 = new System.Windows.Forms.ColumnHeader();
+      columnHeader3 = new System.Windows.Forms.ColumnHeader();
+      columnHeader2 = new System.Windows.Forms.ColumnHeader();
+      btnDeleteBreakpoint = new DecentForms.Button();
+      groupBreakpointData = new System.Windows.Forms.GroupBox();
+      comboSymbols = new System.Windows.Forms.ComboBox();
+      checkTriggerStore = new System.Windows.Forms.CheckBox();
+      checkTriggerLoad = new System.Windows.Forms.CheckBox();
+      checkTriggerExec = new System.Windows.Forms.CheckBox();
+      editTriggerConditions = new System.Windows.Forms.TextBox();
+      label3 = new System.Windows.Forms.Label();
+      label2 = new System.Windows.Forms.Label();
+      editBPAddress = new System.Windows.Forms.TextBox();
+      label1 = new System.Windows.Forms.Label();
+      btnDeleteAll = new DecentForms.Button();
+      btnApplyChanges = new DecentForms.Button();
+      btnAddBreakpoint = new DecentForms.Button();
+      ( (System.ComponentModel.ISupportInitialize)m_FileWatcher ).BeginInit();
+      groupBreakpointData.SuspendLayout();
+      SuspendLayout();
       // 
       // listBreakpoints
       // 
-      this.listBreakpoints.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-      this.listBreakpoints.Location = new System.Drawing.Point(12, 12);
-      this.listBreakpoints.Name = "listBreakpoints";
-      this.listBreakpoints.Size = new System.Drawing.Size(510, 166);
-      this.listBreakpoints.TabIndex = 0;
-      this.listBreakpoints.ItemActivate += new DecentForms.EventHandler(this.listBreakpoints_ItemActivate);
-      this.listBreakpoints.SelectedIndexChanged += new DecentForms.EventHandler(this.listBreakpoints_SelectedIndexChanged);
+      listBreakpoints.AllowSort = true;
+      listBreakpoints.Anchor =   System.Windows.Forms.AnchorStyles.Top  |  System.Windows.Forms.AnchorStyles.Left   |  System.Windows.Forms.AnchorStyles.Right ;
+      listBreakpoints.BorderStyle = DecentForms.BorderStyle.SUNKEN;
+      listBreakpoints.CheckBoxes = false;
+      listBreakpoints.DisplayAntiAliased = true;
+      listBreakpoints.HasHeader = true;
+      listBreakpoints.HeaderHeight = 24;
+      listBreakpoints.ImageList = null;
+      listBreakpoints.ItemHeight = 15;
+      listBreakpoints.Location = new System.Drawing.Point( 12, 12 );
+      listBreakpoints.MultiSelected = false;
+      listBreakpoints.Name = "listBreakpoints";
+      listBreakpoints.ScrollAlwaysVisible = false;
+      listBreakpoints.SelectionMode = DecentForms.SelectionMode.NONE;
+      listBreakpoints.Size = new System.Drawing.Size( 510, 166 );
+      listBreakpoints.SortColumn = -1;
+      listBreakpoints.SortOrder = DecentForms.SortOrder.NONE;
+      listBreakpoints.TabIndex = 0;
+      listBreakpoints.ItemActivate +=  listBreakpoints_ItemActivate ;
+      listBreakpoints.SelectedIndexChanged +=  listBreakpoints_SelectedIndexChanged ;
+      listBreakpoints.KeyDown +=  listBreakpoints_KeyDown ;
       // 
       // columnHeader1
       // 
-      this.columnHeader1.Text = "No";
-      this.columnHeader1.Width = 32;
+      columnHeader1.Text = "No";
+      columnHeader1.Width = 32;
       // 
       // columnHeader4
       // 
-      this.columnHeader4.Text = "Document";
-      this.columnHeader4.Width = 102;
+      columnHeader4.Text = "Document";
+      columnHeader4.Width = 102;
       // 
       // columnHeader5
       // 
-      this.columnHeader5.Text = "Line";
+      columnHeader5.Text = "Line";
       // 
       // columnHeader6
       // 
-      this.columnHeader6.Text = "Trigger";
+      columnHeader6.Text = "Trigger";
       // 
       // columnHeader3
       // 
-      this.columnHeader3.Text = "Conditions";
-      this.columnHeader3.Width = 127;
+      columnHeader3.Text = "Conditions";
+      columnHeader3.Width = 127;
       // 
       // columnHeader2
       // 
-      this.columnHeader2.Text = "Address";
-      this.columnHeader2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-      this.columnHeader2.Width = 59;
+      columnHeader2.Text = "Address";
+      columnHeader2.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+      columnHeader2.Width = 59;
       // 
       // btnDeleteBreakpoint
       // 
-      this.btnDeleteBreakpoint.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
-      this.btnDeleteBreakpoint.BorderStyle = DecentForms.BorderStyle.FLAT;
-      this.btnDeleteBreakpoint.ButtonBorder = DecentForms.Button.ButtonStyle.RAISED;
-      this.btnDeleteBreakpoint.DialogResult = System.Windows.Forms.DialogResult.OK;
-      this.btnDeleteBreakpoint.Enabled = false;
-      this.btnDeleteBreakpoint.Image = null;
-      this.btnDeleteBreakpoint.Location = new System.Drawing.Point(93, 184);
-      this.btnDeleteBreakpoint.Name = "btnDeleteBreakpoint";
-      this.btnDeleteBreakpoint.Size = new System.Drawing.Size(75, 23);
-      this.btnDeleteBreakpoint.TabIndex = 2;
-      this.btnDeleteBreakpoint.Text = "Del";
-      this.btnDeleteBreakpoint.Click += new DecentForms.EventHandler(this.btnDeleteBreakpoint_Click);
+      btnDeleteBreakpoint.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
+      btnDeleteBreakpoint.BorderStyle = DecentForms.BorderStyle.FLAT;
+      btnDeleteBreakpoint.ButtonBorder = DecentForms.Button.ButtonStyle.RAISED;
+      btnDeleteBreakpoint.DialogResult = System.Windows.Forms.DialogResult.OK;
+      btnDeleteBreakpoint.DisplayAntiAliased = true;
+      btnDeleteBreakpoint.Enabled = false;
+      btnDeleteBreakpoint.Image = null;
+      btnDeleteBreakpoint.Location = new System.Drawing.Point( 93, 184 );
+      btnDeleteBreakpoint.Name = "btnDeleteBreakpoint";
+      btnDeleteBreakpoint.Size = new System.Drawing.Size( 75, 23 );
+      btnDeleteBreakpoint.TabIndex = 2;
+      btnDeleteBreakpoint.Text = "Del";
+      btnDeleteBreakpoint.Click +=  btnDeleteBreakpoint_Click ;
       // 
       // groupBreakpointData
       // 
-      this.groupBreakpointData.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-      this.groupBreakpointData.Controls.Add(this.comboSymbols);
-      this.groupBreakpointData.Controls.Add(this.checkTriggerStore);
-      this.groupBreakpointData.Controls.Add(this.checkTriggerLoad);
-      this.groupBreakpointData.Controls.Add(this.checkTriggerExec);
-      this.groupBreakpointData.Controls.Add(this.editTriggerConditions);
-      this.groupBreakpointData.Controls.Add(this.label3);
-      this.groupBreakpointData.Controls.Add(this.label2);
-      this.groupBreakpointData.Controls.Add(this.editBPAddress);
-      this.groupBreakpointData.Controls.Add(this.label1);
-      this.groupBreakpointData.Location = new System.Drawing.Point(12, 213);
-      this.groupBreakpointData.Name = "groupBreakpointData";
-      this.groupBreakpointData.Size = new System.Drawing.Size(510, 99);
-      this.groupBreakpointData.TabIndex = 2;
-      this.groupBreakpointData.TabStop = false;
-      this.groupBreakpointData.Text = "Breakpoint Settings";
+      groupBreakpointData.Anchor =   System.Windows.Forms.AnchorStyles.Top  |  System.Windows.Forms.AnchorStyles.Left   |  System.Windows.Forms.AnchorStyles.Right ;
+      groupBreakpointData.Controls.Add( comboSymbols );
+      groupBreakpointData.Controls.Add( checkTriggerStore );
+      groupBreakpointData.Controls.Add( checkTriggerLoad );
+      groupBreakpointData.Controls.Add( checkTriggerExec );
+      groupBreakpointData.Controls.Add( editTriggerConditions );
+      groupBreakpointData.Controls.Add( label3 );
+      groupBreakpointData.Controls.Add( label2 );
+      groupBreakpointData.Controls.Add( editBPAddress );
+      groupBreakpointData.Controls.Add( label1 );
+      groupBreakpointData.Location = new System.Drawing.Point( 12, 213 );
+      groupBreakpointData.Name = "groupBreakpointData";
+      groupBreakpointData.Size = new System.Drawing.Size( 510, 99 );
+      groupBreakpointData.TabIndex = 2;
+      groupBreakpointData.TabStop = false;
+      groupBreakpointData.Text = "Breakpoint Settings";
       // 
       // comboSymbols
       // 
-      this.comboSymbols.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-      this.comboSymbols.FormattingEnabled = true;
-      this.comboSymbols.Location = new System.Drawing.Point(210, 19);
-      this.comboSymbols.Name = "comboSymbols";
-      this.comboSymbols.Size = new System.Drawing.Size(145, 21);
-      this.comboSymbols.TabIndex = 1;
-      this.comboSymbols.SelectedIndexChanged += new System.EventHandler(this.comboSymbols_SelectedIndexChanged);
+      comboSymbols.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+      comboSymbols.FormattingEnabled = true;
+      comboSymbols.Location = new System.Drawing.Point( 210, 19 );
+      comboSymbols.Name = "comboSymbols";
+      comboSymbols.Size = new System.Drawing.Size( 145, 21 );
+      comboSymbols.TabIndex = 1;
+      comboSymbols.SelectedIndexChanged +=  comboSymbols_SelectedIndexChanged ;
       // 
       // checkTriggerStore
       // 
-      this.checkTriggerStore.AutoSize = true;
-      this.checkTriggerStore.Location = new System.Drawing.Point(210, 71);
-      this.checkTriggerStore.Name = "checkTriggerStore";
-      this.checkTriggerStore.Size = new System.Drawing.Size(51, 17);
-      this.checkTriggerStore.TabIndex = 5;
-      this.checkTriggerStore.Text = "Store";
-      this.checkTriggerStore.UseVisualStyleBackColor = true;
-      this.checkTriggerStore.CheckedChanged += new System.EventHandler(this.checkTriggerStore_CheckedChanged);
+      checkTriggerStore.AutoSize = true;
+      checkTriggerStore.Location = new System.Drawing.Point( 210, 71 );
+      checkTriggerStore.Name = "checkTriggerStore";
+      checkTriggerStore.Size = new System.Drawing.Size( 51, 17 );
+      checkTriggerStore.TabIndex = 5;
+      checkTriggerStore.Text = "Store";
+      checkTriggerStore.UseVisualStyleBackColor = true;
+      checkTriggerStore.CheckedChanged +=  checkTriggerStore_CheckedChanged ;
       // 
       // checkTriggerLoad
       // 
-      this.checkTriggerLoad.AutoSize = true;
-      this.checkTriggerLoad.Location = new System.Drawing.Point(146, 71);
-      this.checkTriggerLoad.Name = "checkTriggerLoad";
-      this.checkTriggerLoad.Size = new System.Drawing.Size(50, 17);
-      this.checkTriggerLoad.TabIndex = 4;
-      this.checkTriggerLoad.Text = "Load";
-      this.checkTriggerLoad.UseVisualStyleBackColor = true;
-      this.checkTriggerLoad.CheckedChanged += new System.EventHandler(this.checkTriggerLoad_CheckedChanged);
+      checkTriggerLoad.AutoSize = true;
+      checkTriggerLoad.Location = new System.Drawing.Point( 146, 71 );
+      checkTriggerLoad.Name = "checkTriggerLoad";
+      checkTriggerLoad.Size = new System.Drawing.Size( 50, 17 );
+      checkTriggerLoad.TabIndex = 4;
+      checkTriggerLoad.Text = "Load";
+      checkTriggerLoad.UseVisualStyleBackColor = true;
+      checkTriggerLoad.CheckedChanged +=  checkTriggerLoad_CheckedChanged ;
       // 
       // checkTriggerExec
       // 
-      this.checkTriggerExec.AutoSize = true;
-      this.checkTriggerExec.Checked = true;
-      this.checkTriggerExec.CheckState = System.Windows.Forms.CheckState.Checked;
-      this.checkTriggerExec.Location = new System.Drawing.Point(67, 71);
-      this.checkTriggerExec.Name = "checkTriggerExec";
-      this.checkTriggerExec.Size = new System.Drawing.Size(65, 17);
-      this.checkTriggerExec.TabIndex = 3;
-      this.checkTriggerExec.Text = "Execute";
-      this.checkTriggerExec.UseVisualStyleBackColor = true;
-      this.checkTriggerExec.CheckedChanged += new System.EventHandler(this.checkTriggerExec_CheckedChanged);
+      checkTriggerExec.AutoSize = true;
+      checkTriggerExec.Checked = true;
+      checkTriggerExec.CheckState = System.Windows.Forms.CheckState.Checked;
+      checkTriggerExec.Location = new System.Drawing.Point( 67, 71 );
+      checkTriggerExec.Name = "checkTriggerExec";
+      checkTriggerExec.Size = new System.Drawing.Size( 65, 17 );
+      checkTriggerExec.TabIndex = 3;
+      checkTriggerExec.Text = "Execute";
+      checkTriggerExec.UseVisualStyleBackColor = true;
+      checkTriggerExec.CheckedChanged +=  checkTriggerExec_CheckedChanged ;
       // 
       // editTriggerConditions
       // 
-      this.editTriggerConditions.Location = new System.Drawing.Point(67, 45);
-      this.editTriggerConditions.Name = "editTriggerConditions";
-      this.editTriggerConditions.Size = new System.Drawing.Size(288, 20);
-      this.editTriggerConditions.TabIndex = 2;
-      this.editTriggerConditions.TextChanged += new System.EventHandler(this.editTriggerConditions_TextChanged);
+      editTriggerConditions.Location = new System.Drawing.Point( 67, 45 );
+      editTriggerConditions.Name = "editTriggerConditions";
+      editTriggerConditions.Size = new System.Drawing.Size( 288, 20 );
+      editTriggerConditions.TabIndex = 2;
+      editTriggerConditions.TextChanged +=  editTriggerConditions_TextChanged ;
       // 
       // label3
       // 
-      this.label3.AutoSize = true;
-      this.label3.Location = new System.Drawing.Point(2, 72);
-      this.label3.Name = "label3";
-      this.label3.Size = new System.Drawing.Size(58, 13);
-      this.label3.TabIndex = 0;
-      this.label3.Text = "Trigger on:";
+      label3.AutoSize = true;
+      label3.Location = new System.Drawing.Point( 2, 72 );
+      label3.Name = "label3";
+      label3.Size = new System.Drawing.Size( 58, 13 );
+      label3.TabIndex = 0;
+      label3.Text = "Trigger on:";
       // 
       // label2
       // 
-      this.label2.AutoSize = true;
-      this.label2.Location = new System.Drawing.Point(2, 48);
-      this.label2.Name = "label2";
-      this.label2.Size = new System.Drawing.Size(59, 13);
-      this.label2.TabIndex = 0;
-      this.label2.Text = "Conditions:";
+      label2.AutoSize = true;
+      label2.Location = new System.Drawing.Point( 2, 48 );
+      label2.Name = "label2";
+      label2.Size = new System.Drawing.Size( 59, 13 );
+      label2.TabIndex = 0;
+      label2.Text = "Conditions:";
       // 
       // editBPAddress
       // 
-      this.editBPAddress.Location = new System.Drawing.Point(67, 19);
-      this.editBPAddress.Name = "editBPAddress";
-      this.editBPAddress.Size = new System.Drawing.Size(129, 20);
-      this.editBPAddress.TabIndex = 0;
-      this.editBPAddress.TextChanged += new System.EventHandler(this.editBPAddress_TextChanged);
+      editBPAddress.Location = new System.Drawing.Point( 67, 19 );
+      editBPAddress.Name = "editBPAddress";
+      editBPAddress.Size = new System.Drawing.Size( 129, 20 );
+      editBPAddress.TabIndex = 0;
+      editBPAddress.TextChanged +=  editBPAddress_TextChanged ;
       // 
       // label1
       // 
-      this.label1.AutoSize = true;
-      this.label1.Location = new System.Drawing.Point(2, 22);
-      this.label1.Name = "label1";
-      this.label1.Size = new System.Drawing.Size(48, 13);
-      this.label1.TabIndex = 0;
-      this.label1.Text = "Address:";
+      label1.AutoSize = true;
+      label1.Location = new System.Drawing.Point( 2, 22 );
+      label1.Name = "label1";
+      label1.Size = new System.Drawing.Size( 48, 13 );
+      label1.TabIndex = 0;
+      label1.Text = "Address:";
       // 
       // btnDeleteAll
       // 
-      this.btnDeleteAll.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
-      this.btnDeleteAll.BorderStyle = DecentForms.BorderStyle.FLAT;
-      this.btnDeleteAll.ButtonBorder = DecentForms.Button.ButtonStyle.RAISED;
-      this.btnDeleteAll.DialogResult = System.Windows.Forms.DialogResult.OK;
-      this.btnDeleteAll.Image = null;
-      this.btnDeleteAll.Location = new System.Drawing.Point(174, 184);
-      this.btnDeleteAll.Name = "btnDeleteAll";
-      this.btnDeleteAll.Size = new System.Drawing.Size(75, 23);
-      this.btnDeleteAll.TabIndex = 3;
-      this.btnDeleteAll.Text = "Del All";
-      this.btnDeleteAll.Click += new DecentForms.EventHandler(this.btnDeleteAllBreakpoints_Click);
+      btnDeleteAll.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
+      btnDeleteAll.BorderStyle = DecentForms.BorderStyle.FLAT;
+      btnDeleteAll.ButtonBorder = DecentForms.Button.ButtonStyle.RAISED;
+      btnDeleteAll.DialogResult = System.Windows.Forms.DialogResult.OK;
+      btnDeleteAll.DisplayAntiAliased = true;
+      btnDeleteAll.Image = null;
+      btnDeleteAll.Location = new System.Drawing.Point( 174, 184 );
+      btnDeleteAll.Name = "btnDeleteAll";
+      btnDeleteAll.Size = new System.Drawing.Size( 75, 23 );
+      btnDeleteAll.TabIndex = 3;
+      btnDeleteAll.Text = "Del All";
+      btnDeleteAll.Click +=  btnDeleteAllBreakpoints_Click ;
       // 
       // btnApplyChanges
       // 
-      this.btnApplyChanges.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
-      this.btnApplyChanges.BorderStyle = DecentForms.BorderStyle.FLAT;
-      this.btnApplyChanges.ButtonBorder = DecentForms.Button.ButtonStyle.RAISED;
-      this.btnApplyChanges.DialogResult = System.Windows.Forms.DialogResult.OK;
-      this.btnApplyChanges.Enabled = false;
-      this.btnApplyChanges.Image = null;
-      this.btnApplyChanges.Location = new System.Drawing.Point(277, 184);
-      this.btnApplyChanges.Name = "btnApplyChanges";
-      this.btnApplyChanges.Size = new System.Drawing.Size(75, 23);
-      this.btnApplyChanges.TabIndex = 4;
-      this.btnApplyChanges.Text = "Apply";
-      this.btnApplyChanges.Click += new DecentForms.EventHandler(this.btnApplyChanges_Click);
+      btnApplyChanges.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
+      btnApplyChanges.BorderStyle = DecentForms.BorderStyle.FLAT;
+      btnApplyChanges.ButtonBorder = DecentForms.Button.ButtonStyle.RAISED;
+      btnApplyChanges.DialogResult = System.Windows.Forms.DialogResult.OK;
+      btnApplyChanges.DisplayAntiAliased = true;
+      btnApplyChanges.Enabled = false;
+      btnApplyChanges.Image = null;
+      btnApplyChanges.Location = new System.Drawing.Point( 277, 184 );
+      btnApplyChanges.Name = "btnApplyChanges";
+      btnApplyChanges.Size = new System.Drawing.Size( 75, 23 );
+      btnApplyChanges.TabIndex = 4;
+      btnApplyChanges.Text = "Apply";
+      btnApplyChanges.Click +=  btnApplyChanges_Click ;
       // 
       // btnAddBreakpoint
       // 
-      this.btnAddBreakpoint.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
-      this.btnAddBreakpoint.BorderStyle = DecentForms.BorderStyle.FLAT;
-      this.btnAddBreakpoint.ButtonBorder = DecentForms.Button.ButtonStyle.RAISED;
-      this.btnAddBreakpoint.DialogResult = System.Windows.Forms.DialogResult.OK;
-      this.btnAddBreakpoint.Enabled = false;
-      this.btnAddBreakpoint.Image = null;
-      this.btnAddBreakpoint.Location = new System.Drawing.Point(12, 184);
-      this.btnAddBreakpoint.Name = "btnAddBreakpoint";
-      this.btnAddBreakpoint.Size = new System.Drawing.Size(75, 23);
-      this.btnAddBreakpoint.TabIndex = 1;
-      this.btnAddBreakpoint.Text = "Add";
-      this.btnAddBreakpoint.Click += new DecentForms.EventHandler(this.btnAddBreakpoint_Click);
+      btnAddBreakpoint.AccessibleRole = System.Windows.Forms.AccessibleRole.PushButton;
+      btnAddBreakpoint.BorderStyle = DecentForms.BorderStyle.FLAT;
+      btnAddBreakpoint.ButtonBorder = DecentForms.Button.ButtonStyle.RAISED;
+      btnAddBreakpoint.DialogResult = System.Windows.Forms.DialogResult.OK;
+      btnAddBreakpoint.DisplayAntiAliased = true;
+      btnAddBreakpoint.Enabled = false;
+      btnAddBreakpoint.Image = null;
+      btnAddBreakpoint.Location = new System.Drawing.Point( 12, 184 );
+      btnAddBreakpoint.Name = "btnAddBreakpoint";
+      btnAddBreakpoint.Size = new System.Drawing.Size( 75, 23 );
+      btnAddBreakpoint.TabIndex = 1;
+      btnAddBreakpoint.Text = "Add";
+      btnAddBreakpoint.Click +=  btnAddBreakpoint_Click ;
       // 
       // DebugBreakpoints
       // 
-      this.ClientSize = new System.Drawing.Size(534, 390);
-      this.Controls.Add(this.groupBreakpointData);
-      this.Controls.Add(this.btnDeleteAll);
-      this.Controls.Add(this.btnDeleteBreakpoint);
-      this.Controls.Add(this.btnAddBreakpoint);
-      this.Controls.Add(this.btnApplyChanges);
-      this.Controls.Add(this.listBreakpoints);
-      this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-      this.Name = "DebugBreakpoints";
-      this.Text = "Breakpoints";
-      ((System.ComponentModel.ISupportInitialize)(this.m_FileWatcher)).EndInit();
-      this.groupBreakpointData.ResumeLayout(false);
-      this.groupBreakpointData.PerformLayout();
-      this.ResumeLayout(false);
+      ClientSize = new System.Drawing.Size( 534, 390 );
+      Controls.Add( groupBreakpointData );
+      Controls.Add( btnDeleteAll );
+      Controls.Add( btnDeleteBreakpoint );
+      Controls.Add( btnAddBreakpoint );
+      Controls.Add( btnApplyChanges );
+      Controls.Add( listBreakpoints );
+      Icon = (System.Drawing.Icon)resources.GetObject( "$this.Icon" );
+      Name = "DebugBreakpoints";
+      Text = "Breakpoints";
+      ( (System.ComponentModel.ISupportInitialize)m_FileWatcher ).EndInit();
+      groupBreakpointData.ResumeLayout( false );
+      groupBreakpointData.PerformLayout();
+      ResumeLayout( false );
 
     }
 

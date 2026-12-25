@@ -162,10 +162,10 @@ namespace RetroDevStudio.Documents
         {
           editBPAddress.Text = bp.Address.ToString( "x" );
         }
-        checkTriggerExec.Checked    = bp.TriggerOnExec;
-        checkTriggerLoad.Checked    = bp.TriggerOnLoad;
-        checkTriggerStore.Checked   = bp.TriggerOnStore;
-        editTriggerConditions.Text  = bp.Conditions;
+        checkTriggerExec.Checked = bp.TriggerOnExec;
+        checkTriggerLoad.Checked = bp.TriggerOnLoad;
+        checkTriggerStore.Checked = bp.TriggerOnStore;
+        editTriggerConditions.Text = bp.Conditions;
       }
     }
 
@@ -174,14 +174,14 @@ namespace RetroDevStudio.Documents
     private bool AreValidBreakpointSettings()
     {
       if ( ( !checkTriggerExec.Checked )
-      &&   ( !checkTriggerLoad.Checked )
-      &&   ( !checkTriggerStore.Checked ) )
+      && ( !checkTriggerLoad.Checked )
+      && ( !checkTriggerStore.Checked ) )
       {
         return false;
       }
       int address = GR.Convert.ToI32( editBPAddress.Text, 16 );
       if ( ( address < 0 )
-      ||   ( address > 65535 ) )
+      || ( address > 65535 ) )
       {
         return false;
       }
@@ -194,12 +194,12 @@ namespace RetroDevStudio.Documents
     {
       Types.Breakpoint bp = new RetroDevStudio.Types.Breakpoint();
 
-      bp.Address          = GR.Convert.ToI32( editBPAddress.Text, 16 );
-      bp.TriggerOnExec    = checkTriggerExec.Checked;
-      bp.TriggerOnLoad    = checkTriggerLoad.Checked;
-      bp.TriggerOnStore   = checkTriggerStore.Checked;
-      bp.LineIndex        = -1;
-      bp.Conditions       = editTriggerConditions.Text;
+      bp.Address = GR.Convert.ToI32( editBPAddress.Text, 16 );
+      bp.TriggerOnExec = checkTriggerExec.Checked;
+      bp.TriggerOnLoad = checkTriggerLoad.Checked;
+      bp.TriggerOnStore = checkTriggerStore.Checked;
+      bp.LineIndex = -1;
+      bp.Conditions = editTriggerConditions.Text;
       bp.DocumentFilename = "RetroDevStudio.DebugBreakpoints";
 
       if ( comboSymbols.SelectedIndex != -1 )
@@ -224,19 +224,19 @@ namespace RetroDevStudio.Documents
 
     private DocumentInfo DetermineAffectedDocument( int BreakpointAddress, out string DocumentFilename, out int LineIndex )
     {
-      DocumentFilename  = "";
-      LineIndex         = -1;
+      DocumentFilename = "";
+      LineIndex = -1;
       if ( Core.MainForm.CurrentProject != null )
       {
         if ( !string.IsNullOrEmpty( Core.MainForm.CurrentProject.Settings.MainDocument ) )
         {
           var element = Core.MainForm.CurrentProject.GetElementByFilename( Core.MainForm.CurrentProject.Settings.MainDocument );
           if ( ( element != null )
-          &&   ( element.DocumentInfo.Type == ProjectElement.ElementType.ASM_SOURCE ) )
+          && ( element.DocumentInfo.Type == ProjectElement.ElementType.ASM_SOURCE ) )
           {
             var asmFileInfo2 = Core.Navigating.DetermineASMFileInfo( element.DocumentInfo );
             if ( ( asmFileInfo2 != null )
-            &&   ( asmFileInfo2.DocumentAndLineFromAddress( BreakpointAddress, out DocumentFilename, out LineIndex ) ) )
+            && ( asmFileInfo2.DocumentAndLineFromAddress( BreakpointAddress, out DocumentFilename, out LineIndex ) ) )
             {
               DocumentFilename = element.DocumentInfo.RelativePath;
               return element.DocumentInfo;
@@ -246,7 +246,7 @@ namespace RetroDevStudio.Documents
       }
       var asmFileInfo = Core.Navigating.DetermineASMFileInfo( Core.Navigating.LastActiveCodeDocument );
       if ( ( asmFileInfo != null )
-      &&   ( asmFileInfo.DocumentAndLineFromAddress( BreakpointAddress, out DocumentFilename, out LineIndex ) ) )
+      && ( asmFileInfo.DocumentAndLineFromAddress( BreakpointAddress, out DocumentFilename, out LineIndex ) ) )
       {
         if ( Core.Navigating.LastActiveCodeDocument.Type == ProjectElement.ElementType.ASM_SOURCE )
         {
@@ -268,7 +268,7 @@ namespace RetroDevStudio.Documents
       btnAddBreakpoint.Enabled = AreValidBreakpointSettings();
 
       if ( ( comboSymbols.SelectedIndex != -1 )
-      &&   ( m_TokenInfos.ContainsKey( (string)comboSymbols.SelectedItem ) ) )
+      && ( m_TokenInfos.ContainsKey( (string)comboSymbols.SelectedItem ) ) )
       {
         List<SymbolInfo> tokens = m_TokenInfos.GetValues( (string)comboSymbols.SelectedItem, false );
         if ( tokens == null )
@@ -293,10 +293,10 @@ namespace RetroDevStudio.Documents
         Types.Breakpoint bp = (Types.Breakpoint)listBreakpoints.SelectedItems[0].Tag;
 
         if ( ( bp.Address != GR.Convert.ToI32( editBPAddress.Text, 16 ) )
-        ||   ( bp.Conditions != editTriggerConditions.Text )
-        ||   ( bp.TriggerOnExec != checkTriggerExec.Checked )
-        ||   ( bp.TriggerOnLoad != checkTriggerLoad.Checked )
-        ||   ( bp.TriggerOnStore != checkTriggerStore.Checked ) )
+        || ( bp.Conditions != editTriggerConditions.Text )
+        || ( bp.TriggerOnExec != checkTriggerExec.Checked )
+        || ( bp.TriggerOnLoad != checkTriggerLoad.Checked )
+        || ( bp.TriggerOnStore != checkTriggerStore.Checked ) )
         {
           btnApplyChanges.Enabled = true;
         }
@@ -382,7 +382,7 @@ namespace RetroDevStudio.Documents
     private void comboSymbols_SelectedIndexChanged( object sender, EventArgs e )
     {
       if ( ( comboSymbols.SelectedIndex == -1 )
-      ||   ( m_TokenInfos == null ) )
+      || ( m_TokenInfos == null ) )
       {
         return;
       }
@@ -401,6 +401,13 @@ namespace RetroDevStudio.Documents
 
 
     private void btnDeleteBreakpoint_Click( DecentForms.ControlBase Sender )
+    {
+      DeleteSelectedBreakpoints();
+    }
+
+
+
+    private void DeleteSelectedBreakpoints()
     {
       if ( listBreakpoints.SelectedIndices.Count == 0 )
       {
@@ -482,7 +489,7 @@ namespace RetroDevStudio.Documents
         Types.Breakpoint bp = (Types.Breakpoint)listBreakpoints.SelectedItems[0].Tag;
 
         if ( ( bp.LineIndex != -1 )
-        &&   ( !string.IsNullOrEmpty( bp.DocumentFilename ) ) )
+        && ( !string.IsNullOrEmpty( bp.DocumentFilename ) ) )
         {
           Core.Navigating.OpenDocumentAndGotoLine( Core.Navigating.Project, Core.Navigating.FindDocumentInfoByPath( Core.MainForm.CurrentProject, bp.DocumentFilename ), bp.LineIndex );
         }
@@ -522,7 +529,7 @@ namespace RetroDevStudio.Documents
       }
       listBreakpoints.Items.Clear();
       if ( ( doc != null )
-      &&   ( doc.Project != null ) )
+      && ( doc.Project != null ) )
       {
         RefillBreakpointList( doc.Project.Settings.BreakPoints );
       }
@@ -532,7 +539,7 @@ namespace RetroDevStudio.Documents
         RefillBreakpointList( Core.Debugging.BreakPoints );
       }
       else if ( ( doc != null )
-      &&        ( doc.Type == ProjectElement.ElementType.ASM_SOURCE ) )
+      && ( doc.Type == ProjectElement.ElementType.ASM_SOURCE ) )
       {
         // assembler without project
         var mappedBreakpoints = ( (SourceASMEx)doc.BaseDoc ).MapBreakpoints();
@@ -559,6 +566,19 @@ namespace RetroDevStudio.Documents
 
           listBreakpoints.Items.Add( item );
         }
+      }
+    }
+
+
+
+    private void listBreakpoints_KeyDown( object sender, KeyEventArgs e )
+    {
+      if ( e.KeyCode == Keys.Delete )
+      {
+        DeleteSelectedBreakpoints();
+        e.Handled = true;
+        e.SuppressKeyPress = true;
+        return;
       }
     }
 
