@@ -187,4 +187,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="System Tests\CartridgeTypes\" />
+  </ItemGroup>
 </Project>

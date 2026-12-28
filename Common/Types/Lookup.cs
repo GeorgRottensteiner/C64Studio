@@ -13,8 +13,6 @@ namespace RetroDevStudio
 {
   public static class Lookup
   {
-    public static Dictionary<CompileTargetType,string>  CompileTargetModeToKeyword = new Dictionary<CompileTargetType, string>();
-
     public static Dictionary<MediaFormatType,GR.Generic.Tupel<Type,string>>         MediaFormatToTypeAndExtension = new Dictionary<MediaFormatType, GR.Generic.Tupel<Type, string>>();
     public static Dictionary<MediaFormatType,GR.Generic.Tupel<MediaType, string>>   MediaFormatCategories = new Dictionary<MediaFormatType, GR.Generic.Tupel<MediaType, string>>();
 
@@ -22,43 +20,6 @@ namespace RetroDevStudio
 
     static Lookup()
     {
-      CompileTargetModeToKeyword[CompileTargetType.PRG] = "CBM";
-      CompileTargetModeToKeyword[CompileTargetType.PLAIN] = "PLAIN";
-      CompileTargetModeToKeyword[CompileTargetType.T64] = "T64";
-      CompileTargetModeToKeyword[CompileTargetType.TAP] = "TAP";
-      CompileTargetModeToKeyword[CompileTargetType.D64] = "D64";
-      CompileTargetModeToKeyword[CompileTargetType.D81] = "D81";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_8K_BIN] = "CART8BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_8K_CRT] = "CART8CRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_16K_BIN] = "CART16BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_16K_CRT] = "CART16CRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_BIN_64K] = "MAGICDESKBIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_CRT_64K] = "MAGICDESKCRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_BIN_32K] = "MAGICDESK32BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_CRT_32K] = "MAGICDESK32CRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_BIN_128K] = "MAGICDESK128BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_CRT_128K] = "MAGICDESK128CRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_BIN_256K] = "MAGICDESK256BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_CRT_256K] = "MAGICDESK256CRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_BIN_512K] = "MAGICDESK512BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_CRT_512K] = "MAGICDESK512CRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_BIN_1M] = "MAGICDESK1MBIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_MAGICDESK_CRT_1M] = "MAGICDESK1MCRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_RGCD_BIN] = "RGCDBIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_RGCD_CRT] = "RGCDCRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_EASYFLASH_BIN] = "EASYFLASHBIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_EASYFLASH_CRT] = "EASYFLASHCRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_GMOD2_BIN] = "GMOD2BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_GMOD2_CRT] = "GMOD2CRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_ULTIMAX_4K_BIN] = "ULTIMAX4BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_ULTIMAX_4K_CRT] = "ULTIMAX4CRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_ULTIMAX_8K_BIN] = "ULTIMAX8BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_ULTIMAX_8K_CRT] = "ULTIMAX8CRT";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_ULTIMAX_16K_BIN] = "ULTIMAX16BIN";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_ULTIMAX_16K_CRT] = "ULTIMAX16CRT";
-      CompileTargetModeToKeyword[CompileTargetType.DSK] = "DSK";
-      CompileTargetModeToKeyword[CompileTargetType.CARTRIDGE_NES] = "CARTNES";
-
       EnumerateMediaTypes();
     }
 

@@ -16,6 +16,18 @@ namespace RetroDevStudio.Parser
     private ParseLineResult POTo( List<TokenInfo> lineTokenInfos )
     {
       // !to targetfilename,outputtype[,type specific options]
+      var   allKeywords = new Dictionary<CompileTargetType, string>();
+      foreach ( CompileTargetType entry in Enum.GetValues( typeof( CompileTargetType ) ) )
+      {
+        var attribute = GR.EnumHelper.GetAttributeOfType<AssemblerKeyWordAttribute>( entry );
+        if ( ( attribute == null )
+        ||   ( attribute.Keyword == null ) )
+        {
+          continue;
+        }
+        allKeywords.Add( entry, attribute.Keyword );
+      }
+
       if ( ( !ParseLineInParameters( lineTokenInfos, 0, lineTokenInfos.Count, _ParseContext.LineIndex, false, out List<List<TokenInfo>> parms ) )
       ||   ( parms.Count < 2 )
       ||   ( parms[0].Count != 2 )
@@ -23,7 +35,7 @@ namespace RetroDevStudio.Parser
       {
         AddError( _ParseContext.LineIndex,
                   Types.ErrorCode.E1302_MALFORMED_MACRO,
-                  "Expected !to <Filename>,<Type = " + ListKeys( Lookup.CompileTargetModeToKeyword.Values ) + ">[,<Type specific options>]" );
+                  "Expected !to <Filename>,<Type = " + ListKeys( allKeywords.Values ) + ">[,<Type specific options>]" );
         return ParseLineResult.ERROR_ABORT;
       }
 
@@ -55,11 +67,11 @@ namespace RetroDevStudio.Parser
         }
 
         string    targetType = parms[1][0].Content.ToUpper();
-        if ( !Lookup.CompileTargetModeToKeyword.ContainsValue( targetType ) )
+        if ( !allKeywords.Values.Contains( targetType ) )
         {
           AddError( _ParseContext.LineIndex,
                     Types.ErrorCode.E1304_UNSUPPORTED_TARGET_TYPE,
-                    "Unsupported target type " + lineTokenInfos[2].Content + ", only " + ListKeys( Lookup.CompileTargetModeToKeyword.Values ) + " supported",
+                    "Unsupported target type " + lineTokenInfos[2].Content + ", only " + ListKeys( allKeywords.Values ) + " supported",
                     parms[1][0].StartPos,
                     parms[1][0].Length );
           return ParseLineResult.ERROR_ABORT;
@@ -75,7 +87,7 @@ namespace RetroDevStudio.Parser
           m_CompileTargetFile = GR.Path.Append( m_DocBasePath, filename );
         }
 
-        m_CompileTarget.Type = Lookup.CompileTargetModeToKeyword.Where( c => c.Value == targetType ).Select( c => c.Key ).First();
+        m_CompileTarget.Type = allKeywords.Where( c => c.Value == targetType ).Select( c => c.Key ).First();
 
         int numOptionalExtraArgs = 0;
         int numMandatoryExtraArgs = 0;

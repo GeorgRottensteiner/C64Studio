@@ -1,4 +1,5 @@
-﻿using GR.Memory;
+﻿using Common.Formats;
+using GR.Memory;
 using RetroDevStudio.Formats;
 using RetroDevStudio.Parser;
 using RetroDevStudio.Types;
@@ -108,203 +109,83 @@ namespace RetroDevStudio.Parser
           }
         case Types.CompileTargetType.CARTRIDGE_8K_BIN:
         case Types.CompileTargetType.CARTRIDGE_8K_CRT:
+        case Types.CompileTargetType.CARTRIDGE_16K_BIN:
+        case Types.CompileTargetType.CARTRIDGE_16K_CRT:
+        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_4K_BIN:
+        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_4K_CRT:
+        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_8K_BIN:
+        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_8K_CRT:
+        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_16K_BIN:
+        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_16K_CRT:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_32K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_32K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_64K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_64K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_128K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_128K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_256K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_256K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_512K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_512K:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_1M:
+        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_1M:
+        case Types.CompileTargetType.CARTRIDGE_RGCD_BIN:
+        case Types.CompileTargetType.CARTRIDGE_RGCD_CRT:
+        case Types.CompileTargetType.CARTRIDGE_EASYFLASH_BIN:
+        case Types.CompileTargetType.CARTRIDGE_EASYFLASH_CRT:
+        case Types.CompileTargetType.CARTRIDGE_GMOD2_BIN:
+        case Types.CompileTargetType.CARTRIDGE_GMOD2_CRT:
           {
-            if ( !ValidateAssemblySize( Assembly, 8192, out ByteBuffer resultingAssembly ) )
+            var cartInfo = GR.EnumHelper.GetAttributeOfType<CartridgeCRTSettingsAttribute>( Target.Type );
+            if ( cartInfo == null )
+            {
+              AddError( 0, Types.ErrorCode.E1401_INTERNAL_ERROR, $"No CartridgeCRTSettings attribute defined for {Target.Type}" );
+              return null;
+            }
+
+            if ( !ValidateAssemblySize( Assembly, cartInfo.CartSize, out ByteBuffer resultingAssembly ) )
             {
               return null;
             }
 
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_8K_CRT )
+            if ( cartInfo.RequiresCRTHeader )
             {
               // build cartridge header
-              resultingAssembly = CompileCartridgeHeader( 0, 0, 0, m_CompileTargetFile ) 
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x2000 );
+              if ( cartInfo.SecondaryStartAddress != -1 )
+              {
+                resultingAssembly = CompileCartridgeHeader( cartInfo.CartID, cartInfo.ExRom, cartInfo.Game, m_CompileTargetFile )
+                                  + CompileCartridgeChips( resultingAssembly, cartInfo.RomType, cartInfo.StartAddress, (ushort)cartInfo.SecondaryStartAddress, cartInfo.SliceSize, cartInfo.UltimaxCartridge );
+              }
+              else
+              {
+                resultingAssembly = CompileCartridgeHeader( cartInfo.CartID, cartInfo.ExRom, cartInfo.Game, m_CompileTargetFile )
+                                  + CompileCartridgeChips( resultingAssembly, cartInfo.RomType, cartInfo.StartAddress, cartInfo.SliceSize );
+              }
             }
             return resultingAssembly;
           }
-        case Types.CompileTargetType.CARTRIDGE_16K_BIN:
-        case Types.CompileTargetType.CARTRIDGE_16K_CRT:
+          /*
+        case Types.CompileTargetType.CARTRIDGE_GMOD3_BIN_2M:
+        case Types.CompileTargetType.CARTRIDGE_GMOD3_CRT_2M:
+        case Types.CompileTargetType.CARTRIDGE_GMOD3_BIN_4M:
+        case Types.CompileTargetType.CARTRIDGE_GMOD3_CRT_4M:
+        case Types.CompileTargetType.CARTRIDGE_GMOD3_BIN_8M:
+        case Types.CompileTargetType.CARTRIDGE_GMOD3_CRT_8M:
+        case Types.CompileTargetType.CARTRIDGE_GMOD3_BIN_16M:
+        case Types.CompileTargetType.CARTRIDGE_GMOD3_CRT_16M:
           {
-            if ( !ValidateAssemblySize( Assembly, 16384, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_16K_CRT )
-            {
-              var header = CompileCartridgeHeader( 0, 0, 0, m_CompileTargetFile );
-              resultingAssembly = CompileCartridgeHeader( 0, 0, 0, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x4000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_4K_BIN:
-        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_4K_CRT:
-          {
-            if ( !ValidateAssemblySize( Assembly, 4096, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_ULTIMAX_4K_CRT )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0, 1, 0, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0xF000, 0x1000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_8K_BIN:
-        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_8K_CRT:
-          {
-            if ( !ValidateAssemblySize( Assembly, 8192, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_ULTIMAX_8K_CRT )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0, 1, 0, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0xE000, 0x2000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_16K_BIN:
-        case Types.CompileTargetType.CARTRIDGE_ULTIMAX_16K_CRT:
-          {
-            if ( !ValidateAssemblySize( Assembly, 16384, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_ULTIMAX_16K_CRT )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0, 1, 0, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0xe000, 0x2000, true );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_32K:
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_32K:
-          {
-            if ( !ValidateAssemblySize( Assembly, 32768, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_32K )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0x13, 0, 1, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x2000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_64K:
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_64K:
-          {
-            if ( !ValidateAssemblySize( Assembly, 65536, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_64K )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0x13, 0, 1, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x2000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_128K:
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_128K:
-          {
-            if ( !ValidateAssemblySize( Assembly, 65536 * 2, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_128K )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0x13, 0, 1, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x2000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_256K:
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_256K:
-          {
-            if ( !ValidateAssemblySize( Assembly, 65536 * 4, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_256K )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0x13, 0, 1, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x2000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_512K:
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_512K:
-          {
-            if ( !ValidateAssemblySize( Assembly, 65536 * 8, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_512K )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0x13, 0, 1, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x2000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_BIN_1M:
-        case Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_1M:
-          {
-            if ( !ValidateAssemblySize( Assembly, 65536 * 16, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_MAGICDESK_CRT_1M )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0x13, 0, 1, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x2000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_RGCD_BIN:
-        case Types.CompileTargetType.CARTRIDGE_RGCD_CRT:
-          {
-            if ( !ValidateAssemblySize( Assembly, 65536, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_RGCD_CRT )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0x39, 0, 1, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x2000 );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_EASYFLASH_BIN:
-        case Types.CompileTargetType.CARTRIDGE_EASYFLASH_CRT:
-          {
-            if ( !ValidateAssemblySize( Assembly, 2 * 524288, out ByteBuffer resultingAssembly ) )
-            {
-              return null;
-            }
-            if ( Target.Type == Types.CompileTargetType.CARTRIDGE_EASYFLASH_CRT )
-            {
-              resultingAssembly = CompileCartridgeHeader( 0x20, 1, 0, m_CompileTargetFile )
-                                + CompileCartridgeChips( resultingAssembly, 2, 0x8000, 0xa000, 0x2000, false );
-            }
-            return resultingAssembly;
-          }
-        case Types.CompileTargetType.CARTRIDGE_GMOD2_BIN:
-        case Types.CompileTargetType.CARTRIDGE_GMOD2_CRT:
-          {
+            // 2/4/8/16Mb serial Flash
             if ( !ValidateAssemblySize( Assembly, 524288, out ByteBuffer resultingAssembly ) )
             {
               return null;
             }
             if ( Target.Type == Types.CompileTargetType.CARTRIDGE_GMOD2_CRT )
             {
-              resultingAssembly = CompileCartridgeHeader( 60, 0, 1, m_CompileTargetFile )
+              resultingAssembly = CompileCartridgeHeader( CartridgeCRTID.GMOD2, 0, 1, m_CompileTargetFile )
                                 + CompileCartridgeChips( resultingAssembly, 0, 0x8000, 0x2000 );
             }
             return resultingAssembly;
-          }
+          }*/
         default:
           Debug.Log( $"Unsupported target type {Target.Type} in AssembleTarget encountered" );
           break;
@@ -379,14 +260,14 @@ namespace RetroDevStudio.Parser
 
 
 
-    private ByteBuffer CompileCartridgeHeader( ushort CartridgeType, byte ExRom, byte Game, string CompileTargetFile )
+    private ByteBuffer CompileCartridgeHeader( CartridgeCRTID cartridgeType, byte ExRom, byte Game, string CompileTargetFile )
     {
       var header = new GR.Memory.ByteBuffer();
 
       header.AppendHex( "43363420434152545249444745202020" ); // "C64 CARTRIDGE   "
       header.AppendU32NetworkOrder( 0x40 );                   // file header length
       header.AppendU16NetworkOrder( 0x0100 );                 // version (currently only 1.00)
-      header.AppendU16NetworkOrder( CartridgeType );
+      header.AppendU16NetworkOrder( (ushort)cartridgeType );
       header.AppendU8( ExRom );
       header.AppendU8( Game );
 
