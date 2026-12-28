@@ -921,11 +921,12 @@ namespace RetroDevStudio.Controls
             continue;
           }
           modifiedChars.Add( currentTargetChar );
+          ++currentTargetChar;
         }
       }
       UndoManager.AddUndoTask( new Undo.UndoCharacterEditorCharChange( this, m_Project, modifiedChars ), !hadFirstUndoStep );
       hadFirstUndoStep = true;
-
+      currentTargetChar = m_CurrentChar;
       for ( int j = 0; j < charsY; ++j )
       {
         for ( int i = 0; i < charsX; ++i )
