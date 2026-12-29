@@ -49,8 +49,6 @@ namespace RetroDevStudio.Documents
     private byte                        m_CurrentColor = 1;
     private int                         _ScaleFactor = 2;
 
-    private GR.Image.MemoryImage        m_Image = new GR.Image.MemoryImage( 320, 200, GR.Drawing.PixelFormat.Format32bppRgb );
-
     private int                         m_CurEditorOffsetX = 0;
     private int                         m_CurEditorOffsetY = 0;
 
@@ -147,14 +145,11 @@ namespace RetroDevStudio.Documents
 
       panelCharColors.DisplayPage.Create( 128, 8, GR.Drawing.PixelFormat.Format32bppRgb );
 
-      m_Image.Create( 320, 200, GR.Drawing.PixelFormat.Format32bppRgb );
-
       Palette   pal = Core.MainForm.ActivePalette;
 
       PaletteManager.ApplyPalette( pictureEditor.DisplayPage );
       PaletteManager.ApplyPalette( pictureTileDisplay.DisplayPage );
       PaletteManager.ApplyPalette( panelCharacters.DisplayPage );
-      PaletteManager.ApplyPalette( m_Image );
       PaletteManager.ApplyPalette( panelCharColors.DisplayPage );
 
       comboMapMultiColor1.Items.Add( "From charset" );
@@ -700,12 +695,6 @@ namespace RetroDevStudio.Documents
                       ( m_MousePos.Y + j ) * 8 * m_CurrentMap.TileSpacingY,
                       selectionChar.second );
 
-            pictureEditor.DisplayPage.DrawTo( m_Image,
-                                              ( m_MousePos.X + i ) * 8 * m_CurrentMap.TileSpacingX,
-                                              ( m_MousePos.Y + j ) * 8 * m_CurrentMap.TileSpacingY,
-                                              ( m_MousePos.X + i ) * 8 * m_CurrentMap.TileSpacingX,
-                                              ( m_MousePos.Y + j ) * 8 * m_CurrentMap.TileSpacingY,
-                                              8 * m_CurrentMap.TileSpacingX, 8 * m_CurrentMap.TileSpacingY );
             pictureEditor.Invalidate( new System.Drawing.Rectangle( ( m_MousePos.X + i ) * 8 * m_CurrentMap.TileSpacingX,
                                                                     ( m_MousePos.Y + j ) * 8 * m_CurrentMap.TileSpacingY,
                                                                     8 * m_CurrentMap.TileSpacingX, 8 * m_CurrentMap.TileSpacingY ) );
@@ -875,19 +864,6 @@ namespace RetroDevStudio.Documents
                   DrawTile( x - m_CurEditorOffsetX, p2.Y - m_CurEditorOffsetY, m_CurrentEditorTile.Index );
                   m_CurrentMap.Tiles[x, p1.Y] = m_CurrentEditorTile.Index;
                   m_CurrentMap.Tiles[x, p2.Y] = m_CurrentEditorTile.Index;
-
-                  pictureEditor.DisplayPage.DrawTo( m_Image,
-                                  ( x - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                  ( p1.Y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                  ( x - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                  ( p1.Y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                  8 * m_CurrentMap.TileSpacingX, 8 * m_CurrentMap.TileSpacingY );
-                  pictureEditor.DisplayPage.DrawTo( m_Image,
-                                  ( x - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                  ( p2.Y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                  ( x - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                  ( p2.Y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                  8 * m_CurrentMap.TileSpacingX, 8 * m_CurrentMap.TileSpacingY );
                 }
                 for ( int y = p1.Y + 1; y <= p2.Y - 1; ++y )
                 {
@@ -895,19 +871,6 @@ namespace RetroDevStudio.Documents
                   DrawTile( p2.X - m_CurEditorOffsetX, y - m_CurEditorOffsetY, m_CurrentEditorTile.Index );
                   m_CurrentMap.Tiles[p1.X, y] = m_CurrentEditorTile.Index;
                   m_CurrentMap.Tiles[p2.X, y] = m_CurrentEditorTile.Index;
-
-                  pictureEditor.DisplayPage.DrawTo( m_Image,
-                                  ( p1.X - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                  ( y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                  ( p1.X - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                  ( y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                  8 * m_CurrentMap.TileSpacingX, 8 * m_CurrentMap.TileSpacingY );
-                  pictureEditor.DisplayPage.DrawTo( m_Image,
-                                  ( p2.X - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                  ( y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                  ( p2.X - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                  ( y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                  8 * m_CurrentMap.TileSpacingX, 8 * m_CurrentMap.TileSpacingY );
                 }
               }
               else
@@ -918,20 +881,9 @@ namespace RetroDevStudio.Documents
                   {
                     DrawTile( x - m_CurEditorOffsetX, y - m_CurEditorOffsetY, m_CurrentEditorTile.Index );
                     m_CurrentMap.Tiles[x, y] = m_CurrentEditorTile.Index;
-
-                    pictureEditor.DisplayPage.DrawTo( m_Image,
-                                    ( x - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                    ( y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                    ( x - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                                    ( y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                    8 * m_CurrentMap.TileSpacingX, 8 * m_CurrentMap.TileSpacingY );
                   }
                 }
               }
-              pictureEditor.DisplayPage.DrawTo( m_Image,
-                                                ( p1.X - m_CurEditorOffsetX ) * m_CurrentMap.TileSpacingX, ( p1.Y - m_CurEditorOffsetY ) * m_CurrentMap.TileSpacingY,
-                                                ( p1.X - m_CurEditorOffsetX ) * m_CurrentMap.TileSpacingX, ( p1.Y - m_CurEditorOffsetY ) * m_CurrentMap.TileSpacingY,
-                                                ( p2.X - p1.X + 1 ) * m_CurrentMap.TileSpacingX, ( p2.Y - p1.Y + 1 ) * m_CurrentMap.TileSpacingY );
               pictureEditor.Invalidate( new System.Drawing.Rectangle( p1.X * m_CurrentMap.TileSpacingX, p1.Y * m_CurrentMap.TileSpacingY, ( p2.X - p1.X + 1 ) * m_CurrentMap.TileSpacingX, ( p2.Y - p1.Y + 1 ) * m_CurrentMap.TileSpacingY ) );
               RecalcTileUsageInCurrentMap();
               RecalcTileUsageTotal();
@@ -1022,15 +974,6 @@ namespace RetroDevStudio.Documents
                 UpdateTotalTileUsageStats();
 
                 DrawTile( trueX, trueY, m_CurrentEditorTile.Index );
-                // copy to image cache
-                pictureEditor.DisplayPage.DrawTo( m_Image,
-                                trueX * 8 * m_CurrentMap.TileSpacingX,
-                                trueY * 8 * m_CurrentMap.TileSpacingY,
-                                trueX * 8 * m_CurrentMap.TileSpacingX,
-                                trueY * 8 * m_CurrentMap.TileSpacingY,
-                                m_Project.Tiles[m_CurrentEditorTile.Index].Chars.Width * 8,
-                                m_Project.Tiles[m_CurrentEditorTile.Index].Chars.Height * 8 );
-
                 pictureEditor.Invalidate( new System.Drawing.Rectangle( ( trueX * m_CurrentMap.TileSpacingX ) * 8,
                                                                         ( trueY * m_CurrentMap.TileSpacingY ) * 8,
                                                                         m_CurrentEditorTile.Chars.Width * 8,
@@ -1074,11 +1017,13 @@ namespace RetroDevStudio.Documents
 
                 CalcRect( m_DragStartPos, m_LastDragEndPos, out o1, out o2 );
 
-                m_Image.DrawTo( pictureEditor.DisplayPage,
-                                ( o1.X - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX, ( o1.Y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                ( o1.X - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX, ( o1.Y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                                ( o2.X - o1.X + 1 ) * 8 * m_CurrentMap.TileSpacingX, ( o2.Y - o1.Y + 1 ) * 8 * m_CurrentMap.TileSpacingY );
-
+                for ( int x = o1.X; x <= o2.X; ++x )
+                {
+                  for ( int y = o1.Y; y <= o2.Y; ++y )
+                  {
+                    DrawTile( x - m_CurEditorOffsetX, y - m_CurEditorOffsetY, m_CurrentMap.Tiles[x,y] );
+                  }
+                }
                 pictureEditor.Invalidate( new System.Drawing.Rectangle( o1.X * 8 * m_CurrentMap.TileSpacingX, o1.Y * 8 * m_CurrentMap.TileSpacingY, ( o2.X - o1.X + 1 ) * 8 * m_CurrentMap.TileSpacingX, ( o2.Y - o1.Y + 1 ) * 8 * m_CurrentMap.TileSpacingY ) );
               }
               m_LastDragEndPos = m_DragEndPos;
@@ -1219,6 +1164,13 @@ namespace RetroDevStudio.Documents
       {
         return;
       }
+      if ( ( trueX < 0 )
+      ||   ( trueX >= m_CurrentMap.Tiles.Width )
+      ||   ( trueY < 0 )
+      ||   ( trueY >= m_CurrentMap.Tiles.Height ) )
+      {
+        return;
+      }
       for ( int j = 0; j < m_Project.Tiles[TileIndex].Chars.Height; ++j )
       {
         for ( int i = 0; i < m_Project.Tiles[TileIndex].Chars.Width; ++i )
@@ -1343,7 +1295,6 @@ namespace RetroDevStudio.Documents
           }
         }
       }
-      pictureEditor.DisplayPage.DrawTo( m_Image, 0, 0, 0, 0, 320, 200 );
       pictureEditor.Invalidate();
     }
 
@@ -1629,8 +1580,6 @@ namespace RetroDevStudio.Documents
 
     private void Redraw()
     {
-      pictureEditor.DisplayPage.DrawImage( m_Image, 0, 0 );
-
       if ( m_CurrentMap == null )
       {
         return;
@@ -1638,6 +1587,7 @@ namespace RetroDevStudio.Documents
 
       if ( m_FloatingSelection != null )
       {
+        RedrawMap();
         for ( int j = 0; j < m_FloatingSelectionSize.Height; ++j )
         {
           for ( int i = 0; i < m_FloatingSelectionSize.Width; ++i )
@@ -3048,7 +2998,7 @@ namespace RetroDevStudio.Documents
       if ( m_FloatingSelection != null )
       {
         m_FloatingSelection = null;
-        Redraw();
+        RedrawMap();
       }
     }
 
@@ -3247,13 +3197,6 @@ namespace RetroDevStudio.Documents
           DrawTile( X + i - m_CurEditorOffsetX, Y + j - m_CurEditorOffsetY, m_CurrentMap.Tiles[X + i, Y + j] );
         }
       }
-      pictureEditor.DisplayPage.DrawTo( m_Image,
-                      ( X - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                      ( Y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                      ( X - m_CurEditorOffsetX ) * 8 * m_CurrentMap.TileSpacingX,
-                      ( Y - m_CurEditorOffsetY ) * 8 * m_CurrentMap.TileSpacingY,
-                      Width * 8 * m_CurrentMap.TileSpacingX, Height * 8 * m_CurrentMap.TileSpacingY );
-
       pictureEditor.Invalidate( new System.Drawing.Rectangle( ( X - m_CurEditorOffsetX ) * m_CurrentMap.TileSpacingX * 8,
                                                               ( Y - m_CurEditorOffsetY ) * m_CurrentMap.TileSpacingY * 8,
                                                               Width * m_CurrentMap.TileSpacingY * 8,
