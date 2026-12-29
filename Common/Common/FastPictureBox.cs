@@ -158,7 +158,6 @@ namespace GR.Forms
     {
       if ( m.Msg == 0x000f )
       {
-        //Debug.Log( "WM_PAINT" );
         if ( m_DisplayPage.Width == 0 )
         {
           System.Drawing.Graphics g = CreateGraphics();

@@ -1440,8 +1440,6 @@ namespace RetroDevStudio.Documents
       UpdateTotalTileUsageStats();
 
       comboMaps_SelectedIndexChanged( null, null );
-      //RedrawMap();
-      //Redraw();
 
       EnableFileWatcher();
       return true;
@@ -4067,6 +4065,7 @@ namespace RetroDevStudio.Documents
       &&   ( potentialHeight >= 1 ) )
       {
         pictureEditor.DisplayPage.Create( potentialWidth, potentialHeight, GR.Drawing.PixelFormat.Format32bppRgb );
+        RedrawMap();
       }
       AdjustScrollbars();
     }
