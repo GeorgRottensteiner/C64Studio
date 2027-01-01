@@ -481,8 +481,30 @@ namespace RetroDevStudio.Formats
 
       bool endFound = false;
 
+      Dictionary<int, bool>   visitedSectors = new Dictionary<int, bool>();
+
       while ( !endFound )
       {
+        if ( ( curLoc.Track < 1 )
+        ||   ( curLoc.Track > Tracks.Count ) )
+        {
+          _LastError = "Directory chain references invalid track " + curLoc.Track;
+          return false;
+        }
+        if ( ( curLoc.Sector < 0 )
+        ||   ( curLoc.Sector >= Tracks[curLoc.Track - 1].Sectors.Count ) )
+        {
+          _LastError = "Directory chain references invalid sector " + curLoc.Sector + " on track " + curLoc.Track;
+          return false;
+        }
+        int   sectorKey = ( curLoc.Track << 16 ) | curLoc.Sector;
+        if ( visitedSectors.ContainsKey( sectorKey ) )
+        {
+          _LastError = "Directory chain contains a loop at track " + curLoc.Track + ", sector " + curLoc.Sector;
+          return false;
+        }
+        visitedSectors[sectorKey] = true;
+
         Sector sec = Tracks[curLoc.Track - 1].Sectors[curLoc.Sector];
 
         for ( int i = 0; i < 8; ++i )
@@ -576,8 +598,30 @@ namespace RetroDevStudio.Formats
 
       bool endFound = false;
 
+      Dictionary<int, bool>   visitedSectors = new Dictionary<int, bool>();
+
       while ( !endFound )
       {
+        if ( ( fileLocation.Track < 1 )
+        ||   ( fileLocation.Track > Tracks.Count ) )
+        {
+          _LastError = "Sector chain references invalid track " + fileLocation.Track;
+          return null;
+        }
+        if ( ( fileLocation.Sector < 0 )
+        ||   ( fileLocation.Sector >= Tracks[fileLocation.Track - 1].Sectors.Count ) )
+        {
+          _LastError = "Sector chain references invalid sector " + fileLocation.Sector + " on track " + fileLocation.Track;
+          return null;
+        }
+        int   sectorKey = ( fileLocation.Track << 16 ) | fileLocation.Sector;
+        if ( visitedSectors.ContainsKey( sectorKey ) )
+        {
+          _LastError = "Sector chain contains a loop at track " + fileLocation.Track + ", sector " + fileLocation.Sector;
+          return null;
+        }
+        visitedSectors[sectorKey] = true;
+
         Sector  sec       = Tracks[fileLocation.Track - 1].Sectors[fileLocation.Sector];
         fileLocation = sec.NextLocation;
         if ( fileLocation == null )
@@ -1183,9 +1227,30 @@ namespace RetroDevStudio.Formats
     {
       int fileTrack = Track;
       int fileSector = Sector;
+      Dictionary<int, bool>   visitedSectors = new Dictionary<int, bool>();
 
       while ( fileTrack != 0 )
       {
+        if ( ( fileTrack < 1 )
+        ||   ( fileTrack > Tracks.Count ) )
+        {
+          Errors.Add( "Reference to invalid track " + fileTrack + " encountered in sector chain" );
+          return;
+        }
+        if ( ( fileSector < 0 )
+        ||   ( fileSector >= Tracks[fileTrack - 1].Sectors.Count ) )
+        {
+          Errors.Add( "Reference to invalid sector " + fileSector + " encountered in track " + fileTrack );
+          return;
+        }
+        int   sectorKey = ( fileTrack << 16 ) | fileSector;
+        if ( visitedSectors.ContainsKey( sectorKey ) )
+        {
+          Errors.Add( "Sector chain contains a loop at track " + fileTrack + ", sector " + fileSector );
+          return;
+        }
+        visitedSectors[sectorKey] = true;
+
         GR.Generic.Tupel<int,int>     location = new GR.Generic.Tupel<int,int>( fileTrack, fileSector );
 
         if ( ( UsedSectors[location].Length > 0 )
@@ -1240,7 +1305,17 @@ namespace RetroDevStudio.Formats
       {
         return null;
       }
+      if ( ( nextTrack < 1 )
+      ||   ( nextTrack > Tracks.Count ) )
+      {
+        return null;
+      }
       int nextSector = Tracks[Track - 1].Sectors[Sector].Data.ByteAt( 1 );
+      if ( ( nextSector < 0 )
+      ||   ( nextSector >= Tracks[nextTrack - 1].Sectors.Count ) )
+      {
+        return null;
+      }
       return Tracks[nextTrack - 1].Sectors[nextSector];
     }
 
@@ -1255,9 +1330,30 @@ namespace RetroDevStudio.Formats
       int curTrack = TRACK_DIRECTORY;
       int curSector = SECTOR_DIRECTORY;
       bool endFound = false;
+      Dictionary<int, bool>   visitedSectors = new Dictionary<int, bool>();
 
       while ( !endFound )
       {
+        if ( ( curTrack < 1 )
+        ||   ( curTrack > Tracks.Count ) )
+        {
+          errors.Add( "Directory chain references invalid track " + curTrack );
+          break;
+        }
+        if ( ( curSector < 0 )
+        ||   ( curSector >= Tracks[curTrack - 1].Sectors.Count ) )
+        {
+          errors.Add( "Directory chain references invalid sector " + curSector + " on track " + curTrack );
+          break;
+        }
+        int   sectorKey = ( curTrack << 16 ) | curSector;
+        if ( visitedSectors.ContainsKey( sectorKey ) )
+        {
+          errors.Add( "Directory chain contains a loop at track " + curTrack + ", sector " + curSector );
+          break;
+        }
+        visitedSectors[sectorKey] = true;
+
         Sector sec = Tracks[curTrack - 1].Sectors[curSector];
 
         for ( int i = 0; i < 8; ++i )
