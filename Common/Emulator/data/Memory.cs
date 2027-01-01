@@ -800,7 +800,7 @@ namespace Tiny64
       &&        ( Address < 0xd800 ) )
       {
         // SID
-        Machine.SID.WriteByte( (byte)( Address & 0x0ff ), Value );
+        Machine.SID.WriteByte( (byte)( Address & 0x01f ), Value );
       }
       else if ( ( Address >= 0xd800 )
       &&        ( Address < 0xd800 + 1024 ) )
