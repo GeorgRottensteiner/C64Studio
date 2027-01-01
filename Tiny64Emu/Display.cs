@@ -22,8 +22,7 @@ namespace Tiny64
 		private Color[]     _Colors = new Color[17];
 
 		private Rectangle		_bitmapRect = new Rectangle( 0, 0, 504, 312 );
-		private BitmapData _bitmapData = null;
-		private uint*       _bitmapPtr;
+		private uint[]      _pixels = new uint[504 * 312];
 
     private volatile bool     _DisplayWasUpdated = true;
 
@@ -60,13 +59,9 @@ namespace Tiny64
 
 			_Screen = new Bitmap( 504, 312, PixelFormat.Format32bppArgb );
 
-			_bitmapData = _Screen.LockBits( _bitmapRect, ImageLockMode.ReadWrite, _Screen.PixelFormat );
-			_bitmapPtr = (uint*)_bitmapData.Scan0.ToPointer();
-			_Screen.UnlockBits( _bitmapData );
-
 			for ( int i = 504 * 312 - 1; i >= 0; i-- )
 			{
-				_bitmapPtr[i] = 0xffffff;
+				_pixels[i] = 0xffffff;
 			}
 			SetTarget( Target );
 		}
@@ -80,7 +75,11 @@ namespace Tiny64
 			{
 				Color = 0;
 			}
-			_bitmapPtr[X + Y * 504] = _ColorValues[Color];
+			if ( ( X < 0 ) || ( X >= 504 ) || ( Y < 0 ) || ( Y >= 312 ) )
+			{
+				return;
+			}
+			_pixels[X + Y * 504] = _ColorValues[Color];
 		}
 
 
@@ -115,11 +114,28 @@ namespace Tiny64
 
 		private delegate void DrawDelegate( Bitmap bmp );
 
-		private void Draw( Bitmap bmp )
+		private unsafe void Draw( Bitmap bmp )
 		{
       _DisplayWasUpdated = true;
 
-      Graphics g = _TargetControl.CreateGraphics();
+      BitmapData data = bmp.LockBits( _bitmapRect, ImageLockMode.WriteOnly, bmp.PixelFormat );
+      try
+      {
+        for ( int y = 0; y < 312; ++y )
+        {
+          uint* row = (uint*)( (byte*)data.Scan0.ToPointer() + y * data.Stride );
+          for ( int x = 0; x < 504; ++x )
+          {
+            row[x] = _pixels[y * 504 + x];
+          }
+        }
+      }
+      finally
+      {
+        bmp.UnlockBits( data );
+      }
+
+			Graphics g = _TargetControl.CreateGraphics();
 			g.DrawImage( bmp, 0, 0 );
 
 			//g.FillRectangle( _clearBrush, 0, 400, 50, 50 );
