@@ -42,7 +42,7 @@ namespace RetroDevStudio.Controls
         startLine = 10;
       }
       int lineOffset = GR.Convert.ToI32( editExportBASICLineOffset.Text );
-      if ( ( lineOffset < 0 )
+      if ( ( lineOffset <= 0 )
       ||   ( lineOffset > 63999 ) )
       {
         lineOffset = 10;
