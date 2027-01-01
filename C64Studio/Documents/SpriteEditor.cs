@@ -4097,7 +4097,8 @@ namespace RetroDevStudio.Documents
       {
         return;
       }
-      if ( targetIndex + selection.Count > m_SpriteProject.TotalNumberOfSprites )
+      if ( ( targetIndex < 0 )
+      ||   ( targetIndex > m_SpriteProject.TotalNumberOfSprites - selection.Count ) )
       {
         Core.Notification.MessageBox( "Can't move selection", "Not enough sprites for selection starting at the given index!" );
         return;
