@@ -22,9 +22,10 @@ namespace RetroDevStudio.Controls
       set
       {
         _CustomColor = value;
-        if ( comboCharColor != null )
+        if ( ( comboCharColor != null )
+        &&   ( comboCharColor.Items.Count > 0 ) )
         {
-          comboCharColor.SelectedIndex = value;
+          comboCharColor.SelectedIndex = value % comboCharColor.Items.Count;
         }
       }
     }
