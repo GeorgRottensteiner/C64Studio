@@ -418,6 +418,8 @@ namespace RetroDevStudio.Documents
             {
               numChars = m_Charset.TotalNumberOfCharacters - startChar;
             }
+            // clamp the range to the characters that actually exist behind startChar
+            numChars = Math.Min( numChars, m_Charset.TotalNumberOfCharacters - startChar );
             for ( int i = 0; i < numChars; ++i )
             {
               listIndices.Add( startChar + i );
