@@ -31,10 +31,19 @@ namespace RetroDevStudio.Undo
     {
       this.Editor = Editor;
       this.Project = Project;
-      ModifiedCharacterIndices = modifiedChars;
 
-      foreach ( var charIndex in ModifiedCharacterIndices )
+      // keep ModifiedCharacterIndices and Chars in step, Apply() pairs them by position
+      ModifiedCharacterIndices = new List<int>();
+
+      foreach ( var charIndex in modifiedChars )
       {
+        if ( ( charIndex < 0 )
+        ||   ( charIndex >= Project.Characters.Count ) )
+        {
+          continue;
+        }
+        ModifiedCharacterIndices.Add( charIndex );
+
         var charData = new CharData();
         charData.Tile.Data        = new GR.Memory.ByteBuffer( Project.Characters[charIndex].Tile.Data );
         charData.Tile.CustomColor = Project.Characters[charIndex].Tile.CustomColor;
