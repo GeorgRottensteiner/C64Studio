@@ -87,11 +87,12 @@ namespace RetroDevStudio.Controls
               }
             }
             Editor.DataImported();
+            return true;
           }
         }
       }
 
-      return true;
+      return false;
     }
 
 
